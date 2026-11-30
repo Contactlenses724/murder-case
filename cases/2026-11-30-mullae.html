@@ -409,6 +409,20 @@ html.m .memo-tools button{flex:1}
 
 .person .intro{margin:4px 0 12px;padding:12px 14px;background:#20171a;border:1px solid var(--line);border-radius:10px}.person .intro p{margin:0;font-size:15.5px;line-height:1.7}.person .lab{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--brass);margin-bottom:4px}.person.victim p{color:var(--ink)}
 </style>
+<style id="cb-intro-css">.person details.intro{margin:4px 0 12px;padding:0;background:#20171a;border:1px solid var(--line);border-radius:10px}
+.person details.intro>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:10px}
+.person details.intro>summary::-webkit-details-marker{display:none}
+.person details.intro>summary:hover{background:#271c1f}
+.person details.intro>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.person details.intro .lab{flex:none;margin:0}
+.person details.intro .peek{flex:1;min-width:0;color:var(--mute);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person details.intro[open] .peek{visibility:hidden}
+.person details.intro .tg{flex:none;font-size:12.5px;font-weight:700;color:var(--brass);white-space:nowrap}
+.person details.intro .tg::after{content:'펼치기 ▾'}
+.person details.intro[open] .tg::after{content:'접기 ▴'}
+.person details.intro>p{margin:0;padding:2px 14px 14px;font-size:15.5px;line-height:1.7}
+.cb-intro-bar{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+.cb-intro-bar button{min-height:40px;font-size:14px;padding:6px 14px}</style>
 <!--cb-lib-head--><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><!--/cb-lib-head-->
 </head>
 <body>
@@ -490,7 +504,7 @@ html.m .memo-tools button{flex:1}
   <h2>진행 방법</h2>
   <div class="cols">
   <ol class="steps">
-    <li><span class="tm">1단계</span><span><b>현장 조사</b> · 사건·현장·증거물·인물·그날 밤·수사 기록을 모두 볼 수 있습니다. 수사 기록에는 감식, 검시, 기록, 탐문 네 갈래의 자료가 있습니다.</span></li>
+    <li><span class="tm">1단계</span><span><b>현장 조사</b> · 사건·현장·인물·그날 밤·증거물·수사 기록을 모두 볼 수 있습니다. 수사 기록에는 감식, 검시, 기록, 탐문 네 갈래의 자료가 있습니다.</span></li>
     <li><span class="tm">2단계</span><span><b>심문</b> · '심문' 화면에서 시작하면 수색 결과가 열리고, 용의자 4명에게 질문할 수 있습니다. 질문은 모두 <b>12개</b>, 한 사람에게 <b>4개</b>까지입니다.</span></li>
     <li><span class="tm">3단계</span><span><b>감식 결과</b> · 정밀 감식 결과가 열립니다. 열면 심문은 끝납니다.</span></li>
     <li><span class="tm">해답</span><span><b>제출과 채점</b> · 문항마다 답을 고르고 제출하면 점수와 함께 진상, 트릭 재현, 해설이 열립니다.</span></li>
@@ -640,19 +654,19 @@ html.m .memo-tools button{flex:1}
   <p class="note">용의자는 넷입니다. 아래는 각자의 자기소개와 1차 조사 때 한 말입니다. 심문에서는 이 사람들에게 직접 질문하게 됩니다.</p>
   <div class="people"><article class="person victim"><div class="av">여</div><div><h3>여운학 · 피해자</h3><div class="meta">71세 · 물레섬의 주인, 대술사 · 비춤등을 만든 사람 · 밤마다 21시부터 새벽 2시 무렵까지 누각 2층 차실에서 홀로 지낸다</div><p>마흔 해 전 거울호 한가운데의 도는 섬을 사들여 공방을 열었다. 잔영을 비추는 비춤등을 처음 만들어 이름을 얻었고, 그의 술구(術具)는 상인 탁문영의 손을 거쳐 온 나라로 팔려 나갔다. 제자는 많았지만 오래 남은 사람은 진소월 하나다.</p><p>다음 날 아침 9시, 물가 객사 대청에 술사 조합 사람들을 불러 세 가지를 발표하겠다고 알려 두었다. 무엇을 발표할지는 말하지 않았지만, 섬 사람들은 저마다 짐작하고 있었다.</p></div></article>
 <article class="person"><div class="av">도</div><div><h3>여도현 · 아들</h3><div class="meta">44세 · 본채 1층에 산다 · 느릿하고 비꼬는 말투, 아버지 얘기엔 날이 선다</div>
-<div class="intro"><div class="lab">자기소개</div><p>여도현입니다. 대술사의 하나뿐인 아들이죠. 술법은 하나도 못 배웠어요. 아버지 말로는 재주가 없어서고, 제 말로는 가르쳐 준 적이 없어서예요. 물가 노름판에 빚이 좀 있습니다. 좀이 아니라 많이요. 이 섬이 제 것이 되면 다 갚을 수 있었겠죠. 그날 밤엔 저녁 먹고 방에서 술을 마셨어요. 그게 제가 매일 밤 하는 일이에요.</p></div>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">여도현입니다. 대술사의 하나뿐인 아들이죠. 술법은 하나도 못 배웠어요. 아버지 말로는 재주가 없어서고, 제 …</span><span class="tg" aria-hidden="true"></span></summary><p>여도현입니다. 대술사의 하나뿐인 아들이죠. 술법은 하나도 못 배웠어요. 아버지 말로는 재주가 없어서고, 제 말로는 가르쳐 준 적이 없어서예요. 물가 노름판에 빚이 좀 있습니다. 좀이 아니라 많이요. 이 섬이 제 것이 되면 다 갚을 수 있었겠죠. 그날 밤엔 저녁 먹고 방에서 술을 마셨어요. 그게 제가 매일 밤 하는 일이에요.</p></details>
 <p class="note"><b>동기</b> — 아버지가 내일 유언을 공표해 섬과 공방을 술사 학당에 넘기고, 아들에게는 아무것도 남기지 않는다는 말을 들었다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"저녁 먹고 제 방에서 술 마시다 잤어요. 아버지는 저녁 때 본 게 마지막이에요."</blockquote></div></article>
 <article class="person"><div class="av">소</div><div><h3>진소월 · 수제자</h3><div class="meta">33세 · 공방에서 지낸다 · 단정하고 조용한 말투, 스승 얘기엔 말끝이 흐려진다</div>
-<div class="intro"><div class="lab">자기소개</div><p>진소월이에요. 열다섯에 이 섬에 와서 열여덟 해를 스승님 곁에 있었어요. 비춤등의 거울 하나하나를 제 손으로 갈았어요. 스승님 이름으로 나간 술구 가운데 절반은 제가 만든 거예요. 그래도 스승님은 제 이름을 한 번도 앞에 내지 않으셨죠. 밤마다 22시 40분에 누각에 밤차를 올리는 것도 제 일이었어요. 그날 밤에도 그랬고요.</p></div>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">진소월이에요. 열다섯에 이 섬에 와서 열여덟 해를 스승님 곁에 있었어요. 비춤등의 거울 하나하나를 제 손으로…</span><span class="tg" aria-hidden="true"></span></summary><p>진소월이에요. 열다섯에 이 섬에 와서 열여덟 해를 스승님 곁에 있었어요. 비춤등의 거울 하나하나를 제 손으로 갈았어요. 스승님 이름으로 나간 술구 가운데 절반은 제가 만든 거예요. 그래도 스승님은 제 이름을 한 번도 앞에 내지 않으셨죠. 밤마다 22시 40분에 누각에 밤차를 올리는 것도 제 일이었어요. 그날 밤에도 그랬고요.</p></details>
 <p class="note"><b>동기</b> — 스승이 내일 그녀를 파문한다는 말이 섬에 돌았다. 파문된 술사는 다시는 술구를 만들 수 없다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"22시 40분에 밤차를 올려 드리고, 자정 창에 북쪽 잔교로 물가 객사에 건너갔어요."</blockquote></div></article>
 <article class="person"><div class="av">만</div><div><h3>구만석 · 집사</h3><div class="meta">61세 · 하인채에 산다 · 낮고 공손한 말투, 딸 얘기에선 말이 멎는다</div>
-<div class="intro"><div class="lab">자기소개</div><p>구만석이라 합니다. 마흔 해 동안 이 섬의 살림을 맡았습니다. 손님을 잔교까지 배웅하고, 선착장이 잔교와 맞닿기 5분 전마다 부엌의 줄을 당겨 종을 칩니다. 제 딸 연이는 스무 해 전 선생님의 잔영 실험을 도왔습니다. 그 뒤로 아무도 알아보지 못합니다. 저조차도요. 그래도 저는 이 섬을 떠나지 않았습니다.</p></div>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">구만석이라 합니다. 마흔 해 동안 이 섬의 살림을 맡았습니다. 손님을 잔교까지 배웅하고, 선착장이 잔교와 맞…</span><span class="tg" aria-hidden="true"></span></summary><p>구만석이라 합니다. 마흔 해 동안 이 섬의 살림을 맡았습니다. 손님을 잔교까지 배웅하고, 선착장이 잔교와 맞닿기 5분 전마다 부엌의 줄을 당겨 종을 칩니다. 제 딸 연이는 스무 해 전 선생님의 잔영 실험을 도왔습니다. 그 뒤로 아무도 알아보지 못합니다. 저조차도요. 그래도 저는 이 섬을 떠나지 않았습니다.</p></details>
 <p class="note"><b>동기</b> — 딸 연이가 스무 해 전 대술사의 실험 뒤 기억을 모두 잃었다. 대술사는 사과한 적이 없다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"23시에 담요를 올려 드린 뒤로는 하인채에 있었습니다. 5시 50분에 선생님을 발견했습니다."</blockquote></div></article>
 <article class="person"><div class="av">탁</div><div><h3>탁문영 · 술구 상인</h3><div class="meta">52세 · 물가 객사 2층에 묵음 · 느긋한 "~소" 말투, 돈 얘기엔 웃음이 섞인다</div>
-<div class="intro"><div class="lab">자기소개</div><p>탁문영이오. 대술사의 술구를 서른 해 동안 팔았소. 그 사람이 등 하나를 만들면 나는 그 등을 쓸 사람을 찾아냈지. 이 섬에 손님으로 오면 저녁만 먹고 물가 객사에서 자는 게 오랜 법이오. 섬엔 손님 방이 없거든. 그날도 21시 창에 남쪽 잔교로 나왔소. 내일 아침 발표 자리엔 나도 불려 있었고.</p></div>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">탁문영이오. 대술사의 술구를 서른 해 동안 팔았소. 그 사람이 등 하나를 만들면 나는 그 등을 쓸 사람을 찾…</span><span class="tg" aria-hidden="true"></span></summary><p>탁문영이오. 대술사의 술구를 서른 해 동안 팔았소. 그 사람이 등 하나를 만들면 나는 그 등을 쓸 사람을 찾아냈지. 이 섬에 손님으로 오면 저녁만 먹고 물가 객사에서 자는 게 오랜 법이오. 섬엔 손님 방이 없거든. 그날도 21시 창에 남쪽 잔교로 나왔소. 내일 아침 발표 자리엔 나도 불려 있었고.</p></details>
 <p class="note"><b>동기</b> — 대술사가 내일 조합 앞에서, 탁문영이 그의 이름으로 판 술구 가운데 일곱 점이 가짜라고 밝히겠다고 했다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"21시에 물가로 나와 밤새 객사에 있었소. 섬엔 아침에 불려 와서야 다시 왔지."</blockquote></div></article></div>
   <div class="panel others"><h3>그 밖의 사람</h3><ul class="rules">
@@ -1006,7 +1020,7 @@ const store = CB.mkStore(NS);
 const SPOTS = {"m1":{"n":1,"t":"누각 2층 차실 · 시신","d":"대술사는 찻상 옆 바닥에 반듯이 누워 있었다. 지금은 흰 천을 덮어 두었다."},"m2":{"n":2,"t":"찻상","d":"국화차가 조금 남은 찻잔 하나. 찻상 옆 책상 위 먼지에 손바닥만 한 네모 자국."},"m3":{"n":3,"t":"방석","d":"찻상에서 한 걸음 떨어진 곳에 방석 하나가 뒤집혀 있다."},"m4":{"n":4,"t":"누각 바깥 계단","d":"누각 2층으로 오르는 길은 이 바깥 계단 하나뿐이다. 1층은 기둥만 있고 벽이 없다."},"m5":{"n":5,"t":"잔영 (06:40)","d":"본채 2층 서재 안. 바닥에서 4m 높이(2층 바닥 높이)에 반듯이 누운 모습. 몸 절반이 책장과 겹쳐 보인다."},"m6":{"n":6,"t":"본채 현관 · 기억 문고리","d":"본채의 하나뿐인 문. 문고리가 열린 시각과 방향(안→밖, 밖→안)을 새겨 둔다. 본채의 창은 모두 열리지 않는 고정창."},"m7":{"n":7,"t":"선착장","d":"섬의 하나뿐인 선착장. 잔교와 맞닿는 10분 동안만 건널 수 있다."},"m8":{"n":8,"t":"물레축과 종","d":"섬 한가운데 기둥. 꼭대기의 종은 하인채 부엌까지 이어진 줄로 친다."},"m9":{"n":9,"t":"하인채 부엌","d":"집사와 하녀 보리가 지내는 하인채. 부엌 벽에 종줄이 내려와 있다."},"house":{"t":"본채","d":"1층: 식당과 여도현의 방. 2층: 서재와 대술사의 침실."},"workshop":{"t":"공방","d":"진소월이 일하고 자는 곳."},"lodge":{"t":"물가 객사","d":"북쪽 물가의 2층 객사. 손님들은 여기서 묵는다."},"piers":{"t":"잔교 넷","d":"0·9·18·27번 기둥 앞의 잔교. 북쪽(0번)에만 지기가 있다."}};
 const CAM = {"target":[4,3,13],"home":{"r":46,"th":0.32,"ph":0.92},"rmin":6,"rmax":130,"topR":125,"bg":461330,"fov":45,"marker":1.3};
 const CFG = {"budget":{"total":12,"per":4},"nSus":4,"hints":3,"hintPenalty":1,"answer":[{"id":"culprit","label":"Q1 범인은 누구인가","help":"실제로 대술사의 숨을 끊은 사람.","type":"one","pts":3,"options":["여도현","진소월","구만석","탁문영","하녀 보리","범인은 없다 (독이 늦게 들었다)"]},{"id":"where","label":"Q2 대술사는 어디서 숨졌나","type":"one","pts":2,"options":["본채 2층 서재","누각 2층 차실","본채 2층 침실","섬의 선착장","남쪽 잔교 위"]},{"id":"when","label":"Q3 언제 숨졌나","type":"one","pts":2,"options":["00:30 무렵","00:40 무렵","01:20 무렵","02:45 무렵","03:00 무렵"]},{"id":"how","label":"Q4 무엇이 숨을 끊었나","type":"one","pts":2,"options":["청동 문진에 맞은 머리 상처로 그 자리에서 숨졌다","밤차에 탄 검은 이슬이 새벽에 숨을 멎게 했다","문진에 맞아 쓰러진 채 살아 있다가 방석에 숨이 막혔다","선착장에서 호수에 빠졌다가 누각으로 옮겨졌다"]},{"id":"others","label":"Q5 나머지 세 사람이 그날 밤 한 일","help":"사람마다 하나씩 고르세요.","type":"each","ptsEach":1,"rows":["여도현","진소월","구만석"],"options":["가짜 쪽지와 헐거운 널빤지로 새벽 3시 선착장에 덫을 놓았다","청동 문진으로 머리를 쳤다","아무것도 하지 않았다","밤차에 검은 이슬을 탔다"]},{"id":"proof","label":"Q6 범인을 가리키는 결정적 근거","help":"셋까지 고르세요. 맞는 것 하나에 1점, 틀린 것 하나에 −1점.","type":"many","max":3,"pts":3,"options":["06:40에 잔영이 서재 안에 있었으니, 서재 열쇠를 가진 사람이 범인이다","01:20에 진소월은 물가 객사, 여도현은 본채 안, 구만석은 부엌에 있었다","청동 문진에서 대술사의 피와 여도현의 지문이 나왔다","01:50 탁문영의 신발 바닥이 아직 붉었다 — 00:50 이후에 섬을 밟았다","소매 속 쪽지의 먹과 글씨가 구만석의 것이다","누각 방석의 침향유와, 서쪽·동쪽 잔교에 남은 탁문영의 발자국","찻잔과 몸에서 검은 이슬이 나왔다"]}],"maxScore":15};
-const VIEWS = [['case','사건'],['how','진행'],['scene','현장'],['evidence','증거물'],['people','인물'],['timeline',"그날 밤"],['files','수사 기록'],['talk','심문'],['lab','감식 결과'],['hints','힌트'],['answer','해답']];
+const VIEWS = [['case','사건'],['how','진행'],['scene','현장'],['people','인물'],['timeline',"그날 밤"],['evidence','증거물'],['files','수사 기록'],['talk','심문'],['lab','감식 결과'],['hints','힌트'],['answer','해답']];
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = CB.esc;
@@ -1609,12 +1623,24 @@ renderAll();
 show(location.hash.slice(1) || store.get('view','case'));
 }
 </script>
-<script id="cb-lib-hook">/* 사건 서재 연결 — tools/lib_add.mjs가 서재에 올리는 사건 페이지에 넣는다.
-   …/cases/파일.html 로 열렸고 ../cases.json 이 있을 때만 '서재로' 버튼을 붙이고, 연 시각을 기록하고, 서비스 워커를 등록한다. */
+<script id="cb-intro-js">(function(){var v=document.getElementById('people');if(!v)return;var ds=v.querySelectorAll('details.intro');if(!ds.length||v.querySelector('.cb-intro-all'))return;
+var b=document.createElement('button');b.type='button';b.className='cb-intro-all';
+var all=function(){return Array.prototype.every.call(ds,function(d){return d.open;});};
+var set=function(){var a=all();b.textContent=a?'자기소개 모두 접기':'자기소개 모두 펼치기';b.setAttribute('aria-pressed',a?'true':'false');};
+b.addEventListener('click',function(){var a=all();Array.prototype.forEach.call(ds,function(d){d.open=!a;});set();});
+Array.prototype.forEach.call(ds,function(d){d.addEventListener('toggle',set);});set();
+var bar=document.createElement('div');bar.className='cb-intro-bar';bar.appendChild(b);
+var grid=v.querySelector('.people');if(grid)grid.parentNode.insertBefore(bar,grid);else v.insertBefore(bar,v.firstChild);})();</script>
+<script id="cb-lib-hook">/* 사건 서재 연결 — tools/lib_add.mjs(1인용)와 tools/mp_add.mjs(다인용 플레이어 화면)가 사건 페이지에 넣는다.
+   서재 안(…/cases/파일.html 또는 …/mp/이름/player.html)에서 열렸고 cases.json 에 있을 때만
+   '서재로' 버튼을 붙이고, (1인용이면) 연 시각을 기록하고, 서비스 워커를 등록한다. */
 (function () {
-  var m = location.pathname.match(/\/cases\/([^\/]+)$/);
-  if (!m || !/^https?:$/.test(location.protocol)) return;
-  var file = 'cases/' + decodeURIComponent(m[1]);
+  if (!/^https?:$/.test(location.protocol)) return;
+  var p = location.pathname, m1 = p.match(/\/cases\/([^\/]+)$/), m2 = p.match(/\/mp\/([^\/]+)\/player\.html$/);
+  if (!m1 && !m2) return;
+  var root = m1 ? '../' : '../../', kind = m1 ? 'solo' : 'mp';
+  var key = m1 ? 'cases/' + decodeURIComponent(m1[1]) : 'mp/' + decodeURIComponent(m2[1]) + '/player.html';
+  var back = root + (kind === 'mp' ? '#mp' : '');
   var CSS = '.cb-lib{display:inline-flex;align-items:center;gap:4px;margin-right:10px;padding:1px 10px;border:1px solid #3d2a2d;border-radius:999px;background:#1d1214;color:#f2e9e4;text-decoration:none;font-size:13px;font-weight:500;line-height:1.8;vertical-align:1px;white-space:nowrap}'
     + '.cb-lib:hover{border-color:#e8493c}'
     + '.bar .cb-lib-bar{flex:none;margin:0 0 0 max(2vw,12px);min-height:38px;padding:0 13px;font-size:14px}'
@@ -1624,22 +1650,22 @@ show(location.hash.slice(1) || store.get('view','case'));
     + '.cb-lib-end{margin-top:30px;border-top:1px solid #3d2a2d;padding-top:18px}';
   function add(J) {
     var c = null;
-    (J.cases || []).forEach(function (x) { if (x.file === file) c = x; });
+    (kind === 'solo' ? J.cases || [] : J.mp || []).forEach(function (x) { if ((kind === 'solo' ? x.file : x.player) === key) c = x; });
     if (!c) return;
-    try { var S = JSON.parse(localStorage.getItem('lib.seen') || '{}'); S[c.id] = Date.now(); localStorage.setItem('lib.seen', JSON.stringify(S)); } catch (e) { }
+    if (kind === 'solo') { try { var S = JSON.parse(localStorage.getItem('lib.seen') || '{}'); S[c.id] = Date.now(); localStorage.setItem('lib.seen', JSON.stringify(S)); } catch (e) { } }
     if (document.querySelector('.cb-lib')) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var k = document.querySelector('header .kicker');
-    if (k) k.insertAdjacentHTML('afterbegin', '<a class="cb-lib" href="../">← 서재</a>');
+    if (k) k.insertAdjacentHTML('afterbegin', '<a class="cb-lib" href="' + back + '">← 서재</a>');
     var bar = document.querySelector('.bar');
-    if (bar) bar.insertAdjacentHTML('afterbegin', '<a class="cb-lib cb-lib-bar" href="../" aria-label="사건 서재로 돌아가기">← 서재</a>');
+    if (bar) bar.insertAdjacentHTML('afterbegin', '<a class="cb-lib cb-lib-bar" href="' + back + '" aria-label="사건 서재로 돌아가기">← 서재</a>');
     var row = document.querySelector('#msheet .row');
-    if (row) row.insertAdjacentHTML('afterbegin', '<a class="cb-lib-btn" href="../">사건 서재로</a>');
+    if (row) row.insertAdjacentHTML('afterbegin', '<a class="cb-lib-btn" href="' + back + '">사건 서재로</a>');
     var ans = document.getElementById('answer');
-    if (ans) ans.insertAdjacentHTML('beforeend', '<p class="cb-lib-end"><a class="cb-lib-btn" href="../">사건 서재로 돌아가기</a></p>');
+    if (ans && kind === 'solo') ans.insertAdjacentHTML('beforeend', '<p class="cb-lib-end"><a class="cb-lib-btn" href="' + back + '">사건 서재로 돌아가기</a></p>');
   }
-  fetch('../cases.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (J) { if (J) add(J); }).catch(function () { });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () { });
+  fetch(root + 'cases.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (J) { if (J) add(J); }).catch(function () { });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(root + 'sw.js', { scope: root }).catch(function () { });
 })();
 </script>
 </body>
