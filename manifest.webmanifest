@@ -1,7 +1,7 @@
 {
   "name": "사건 서재",
   "short_name": "사건 서재",
-  "description": "평일 아침마다 한 편씩 도착하는 1인용 추리 사건",
+  "description": "평일 아침 도착하는 1인용 추리 사건과 함께 푸는 다인용 GM 게임",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#130b0c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="사건 서재">
+<title>GM 키트 · 사건 서재</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#130b0c;--panel:#1d1214;--panel2:#271a1c;--line:#3d2a2d;--ink:#f2e9e4;--mute:#b8a7a2;--red:#e8493c;--brass:#c9a46a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2b1517 0%,rgba(43,21,23,0) 65%),var(--bg)}
+[hidden]{display:none!important}
+.lock{min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.back{position:fixed;top:calc(14px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px}
+.card{width:min(440px,100%);border:1px solid var(--line);background:linear-gradient(180deg,#22171a,#1a1113);border-radius:20px;padding:28px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#2a1a1c;border:1px solid #4a3236;margin-bottom:14px}
+.ic svg{width:28px;height:28px;color:var(--brass)}
+h1{font:800 clamp(22px,5vw,27px)/1.25 'Nanum Myeongjo',serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=text],input[type=password]{width:100%;font:500 20px/1.3 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#fff;background:#120a0b;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px}
+input:focus{outline:2px solid var(--red);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 16px;color:var(--ink);font-size:14.5px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+button{font:700 16px 'IBM Plex Sans KR',sans-serif;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.msg{min-height:1.5em;margin:12px 0 0;font-size:14.5px;color:#ffb3a8}
+.warn{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--mute);border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<main class="lock">
+  <a class="back" href="../#mp">← 서재</a>
+  <div class="card">
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></div>
+    <h1 id="t">GM 키트</h1>
+    <p class="sub" id="sub"><span class="spin"></span>불러오는 중…</p>
+    <form id="f" hidden autocomplete="off">
+      <label for="code">GM 코드</label>
+      <input type="password" id="code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xx" enterkeyhint="go">
+      <label class="chk"><input type="checkbox" id="rem" checked> 이 기기 기억하기 (다음부터 코드 없이 열림)</label>
+      <button type="submit" id="go">GM 키트 열기</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <p class="warn">GM 키트에는 정답과 코드가 들어 있습니다. 플레이어에게 이 화면이나 GM 코드를 보여 주지 마세요.</p>
+  </div>
+</main>
+<script src="../gm.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const sub = t => { $('#sub').textContent = t; };
+  const id = new URLSearchParams(location.search).get('c');
+  let J = null;
+  try { J = await fetch('../cases.json', { cache: 'no-cache' }).then(r => r.json()); } catch (e) { }
+  const entry = J && (J.mp || []).find(x => x.id === id);
+  if (!entry) { sub(J ? '목록에 없는 게임입니다.' : '목록을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); return; }
+  $('#t').textContent = entry.title;
+  document.title = 'GM 키트 · ' + entry.title;
+  const HOOK = `<script id="cb-gm-hook">(function(){var c='.cb-gmback{display:inline-flex;align-items:center;flex:none;margin:0 0 0 max(2vw,12px);min-height:38px;padding:0 13px;border:1px solid #3d2a2d;border-radius:999px;background:#1d1214;color:#f2e9e4;text-decoration:none;font:500 14px "IBM Plex Sans KR",sans-serif;white-space:nowrap}.cb-gmback:hover{border-color:#e8493c}.cb-gmback.fix{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90}';var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);var b=document.querySelector('.bar');var a='<a class="cb-gmback'+(b?'':' fix')+'" href="../#mp" aria-label="사건 서재로 돌아가기">← 서재</a>';if(b)b.insertAdjacentHTML('afterbegin',a);else document.body.insertAdjacentHTML('beforeend',a);})();<\/script>`;
+  async function show(K) {
+    sub('GM 키트를 여는 중…');
+    let html = await GMV.open(entry, K);
+    html = html.replace(/<\/head>/i, '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"></head>');
+    const at = html.lastIndexOf('</body>');
+    html = at < 0 ? html + HOOK : html.slice(0, at) + HOOK + html.slice(at);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    document.open(); document.write(html); document.close();
+  }
+  const why = e => ({ code: 'GM 코드가 맞지 않습니다.', key: '이 열쇠로는 이 게임을 열 수 없습니다.', file: 'GM 키트 파일을 받지 못했습니다. 인터넷 연결을 확인해 주세요.', old: '이 브라우저가 너무 오래되어 열 수 없습니다. 최신 Safari나 Chrome을 써 주세요.', lock: '잠금 정보를 받지 못했습니다. 인터넷 연결을 확인해 주세요.' }[e && e.message] || '열 수 없습니다. (' + (e && e.message) + ')');
+  /* 1) GM 링크로 받은 열쇠 */
+  const LK = GMV.fromHash();
+  if (LK) { try { await show(LK); return; } catch (e) { $('#msg').textContent = 'GM 링크가 이 게임과 맞지 않습니다. GM 코드로 열어 주세요.'; try { history.replaceState(null, '', location.pathname + location.search); } catch (er) { } } }
+  /* 2) 이 기기에 기억된 GM 잠금 해제 */
+  try { const K = await GMV.keyFor(entry); if (K) { await show(K); return; } } catch (e) { if (e && e.message === 'file') { sub(why(e)); return; } }
+  /* 3) GM 코드 입력 */
+  sub(entry.format ? entry.format + ' · GM 코드를 넣으면 열립니다.' : 'GM 코드를 넣으면 열립니다.');
+  $('#f').hidden = false; $('#code').focus();
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = $('#code').value; if (!code.trim()) return;
+    $('#go').disabled = true; $('#msg').innerHTML = '<span class="spin"></span>확인 중…';
+    try {
+      await GMV.unlock(code, $('#rem').checked);
+      const K = await GMV.keyFor(entry);
+      await show(K);
+    } catch (err) { $('#msg').textContent = why(err); $('#go').disabled = false; $('#code').select(); }
+  });
+})();
+</script>
+</body>
+</html>

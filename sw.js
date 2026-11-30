@@ -1,13 +1,14 @@
 /* 사건 서재 서비스 워커
    - 서재 첫 화면·아이콘: 설치할 때 받아 둔다 (첫 화면은 인터넷이 되면 새로 받아 바꾼다)
    - cases.json: 인터넷 우선, 안 되면 저장본
-   - 사건 페이지·썸네일: 저장본을 바로 보여 주고 뒤에서 새로 받아 둔다
+   - 사건 페이지·썸네일·다인용 플레이어 화면·잠긴 GM 키트(gm.bin): 저장본을 바로 보여 주고 뒤에서 새로 받아 둔다
+   - GM 잠금 정보(mp/lock.json): 인터넷 우선
    - 글꼴·three.js: 한 번 받으면 저장본 사용
    VERSION은 tools/lib_add.mjs가 서재 파일이 바뀔 때마다 새로 찍는다. */
-const VERSION = '198c851f03';
+const VERSION = '8bac60486b';
 const SHELL = 'shell-' + VERSION, PAGES = 'pages-v1', EXT = 'ext-v1';
 const BASE = new URL('./', self.location).href;
-const SHELL_URLS = ['./', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
+const SHELL_URLS = ['./', 'gm.js', 'mp/gm.html', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 const EXT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 const EXT_WARM = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 
@@ -71,9 +72,9 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
     const p = rel(url); if (p === null || p === 'sw.js') return;
-    if (p === 'cases.json') return e.respondWith(networkFirst('cases.json', PAGES, 4000));
+    if (p === 'cases.json' || p === 'mp/lock.json') return e.respondWith(networkFirst(p, PAGES, 4000));
     if (p === '' || p === 'index.html') return e.respondWith(networkFirst('./', SHELL, 3000));
-    if (p.startsWith('cases/') || p.startsWith('thumbs/')) return e.respondWith(staleWhileRevalidate(e, p));
+    if (p.startsWith('cases/') || p.startsWith('thumbs/') || (p.startsWith('mp/') && p !== 'mp/gm.html')) return e.respondWith(staleWhileRevalidate(e, p));
     return e.respondWith(caches.open(SHELL).then(c => c.match(p)).then(hit => hit || fetch(req)));
   }
   if (EXT_HOSTS.includes(url.hostname)) {

@@ -35,5 +35,38 @@
    "added": "2026-12-01T00:07:44+09:00"
   }
  ],
- "updated": "2026-12-01T00:13:27+09:00"
+ "updated": "2026-12-01T00:36:36+09:00",
+ "mp": [
+  {
+   "id": "c9",
+   "game": "tunnel",
+   "title": "터널을 세 번 지나는 동안",
+   "diff": "어려움",
+   "format": "4인 2팀",
+   "players": "8인",
+   "minutes": "약 85분",
+   "date": "2026-11-29",
+   "lede": "강릉에 닿았을 때 특실은 비어 있었다. 회장은 열차 밖, 선로 옆 둑 아래에 있었다.",
+   "setting": "강릉행 야간 침대열차에서 사라진 회장 사건",
+   "player": "mp/tunnel-4p2t/player.html",
+   "gm": "mp/tunnel-4p2t/gm.bin",
+   "wrap": {
+    "epk": {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "kj9hv529DEbJie218x0_gci0jLjI52O-Bu94isCO1Is",
+     "y": "OiaWUDZH50JOrgnLq5019wzXBICSJrN-nXw0Zhr5mRo"
+    },
+    "iv": "urlvF/yPHliwdjot",
+    "ct": "MdH+rIsP77z4sDtoW8kxM6zWlo5tUBQc7cLdxMSP01f0zwq3Xto2WlJJltKdzF+7"
+   },
+   "lskey": "tunnel3x2",
+   "thumb": "thumbs/mp-tunnel-4p2t.jpg",
+   "thumbBytes": 21068,
+   "bytes": 178478,
+   "gmBytes": 38642,
+   "sha": "9072dda655e5",
+   "added": "2026-12-01T00:36:36+09:00"
+  }
+ ]
 }
