@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#130b0c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="사건 서재">
+<meta name="format-detection" content="telephone=no">
+<title>사건 서재</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 사건 기록 보관실. 차분하고 서늘하게.
+   IDEA: 서랍에서 사건 파일을 꺼내는 서재 — 오늘 도착한 사건이 맨 위, 지난 사건은 달별로.
+   COLOUR and TYPE: 사건 페이지와 같은 산화된 핏빛 검정, 빨강 강조, 황동 보조. 나눔명조 제목 + IBM Plex Sans KR 본문. */
+:root{color-scheme:dark;--bg:#130b0c;--panel:#1d1214;--panel2:#271a1c;--line:#3d2a2d;--ink:#f2e9e4;--mute:#b8a7a2;--red:#e8493c;--brass:#c9a46a;--ok:#9fd8b8}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;
+  background:radial-gradient(1100px 560px at 15% -8%,#2b1517 0%,rgba(43,21,23,0) 62%),radial-gradient(900px 500px at 105% 30%,#1f1012 0%,rgba(31,16,18,0) 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:'Nanum Myeongjo',serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:500 15px 'IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:#5a4044}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left),4vw);padding-right:max(18px,env(safe-area-inset-right),4vw)}
+[hidden]{display:none!important}
+
+/* 머리 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:48px;height:48px;flex:none;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.brand h1{font-size:clamp(26px,4.6vw,36px)}
+.brand .sub{color:var(--mute);font-size:14px;margin-top:3px}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.net{font-size:13px;color:#ffd7a8;border:1px solid #6b4a2a;background:#2a1d12;border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* 아이폰 안내 */
+.hint{position:relative;border:1px solid #5a4636;background:linear-gradient(180deg,#22171a,#1b1214);border-radius:16px;padding:16px 18px 16px;margin-bottom:18px}
+.hint h2{font:700 16px 'IBM Plex Sans KR',sans-serif;margin-bottom:8px;color:#fff}
+.hint ol{margin:0;padding-left:20px;color:var(--ink);font-size:15px}
+.hint li{margin:3px 0}
+.hint .why{color:var(--mute);font-size:13.5px;margin-top:8px}
+.hint .x{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 10px;font-size:13px;background:none}
+.share-ic{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin:0 2px}
+
+/* 이어서 하기 */
+.cont{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);border-left:4px solid var(--brass);background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.cont:hover{background:var(--panel2)}
+.cont .k{font-size:12.5px;color:var(--brass);font-weight:700;letter-spacing:.02em}
+.cont b{display:block;font:800 18px 'Nanum Myeongjo',serif;color:#fff;margin-top:1px}
+.cont .m{color:var(--mute);font-size:13.5px}
+.cont .go{margin-left:auto;flex:none;font-size:22px;color:var(--brass)}
+
+/* 오늘의 사건 */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.sec-h h2{font-size:clamp(21px,3vw,26px)}
+.sec-h .aside{color:var(--mute);font-size:14px}
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.35);margin-bottom:26px;transition:border-color .2s}
+.feat:hover{border-color:#6a4a4e}
+.feat .th{aspect-ratio:16/9;height:100%}
+.feat .tx{padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.feat h3{font-size:clamp(25px,3.4vw,34px);color:#fff}
+.feat .lede{color:var(--mute);font-size:15.5px}
+.feat .cta{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:var(--red);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;min-height:46px}
+.feat .cta.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat .th{height:auto}.feat .tx{padding:16px 16px 18px}}
+
+/* 그림 자리 */
+.th{position:relative;background:#1b1416;overflow:hidden}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;font:800 64px 'Nanum Myeongjo',serif;color:rgba(201,164,106,.28);background:repeating-linear-gradient(135deg,#1d1416 0 14px,#211719 14px 28px)}
+.th .tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;background:rgba(10,6,7,.78);border:1px solid #5a4636;color:var(--brass);border-radius:999px;padding:2px 9px}
+
+/* 정보 줄 */
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--mute)}
+.date{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink)}
+.today{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:1px 8px}
+.diff{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--red);color:#fff}
+.diff.x{background:#2a0f10;color:#ffb3a8;border:1px solid var(--red)}
+.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid var(--line);white-space:nowrap}
+.st.new{color:#fff;border-color:#7a3a35;background:#3a1615}
+.st.play{color:#1a1208;background:var(--brass);border-color:var(--brass)}
+.st.done{color:#0d1d15;background:var(--ok);border-color:var(--ok)}
+.st.gave{color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 3px rgba(232,73,60,.2)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:var(--mute);font-size:13px}
+.off{display:inline-flex;align-items:center;gap:4px;color:#a9c9b8}
+.off svg{width:14px;height:14px}
+
+/* 기록 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px}
+.stat .l{font-size:12.5px;color:var(--mute)}
+.stat .v{font:500 22px 'IBM Plex Mono',monospace;color:#fff;margin-top:2px;white-space:nowrap}
+.stat .v small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat .v{font-size:20px}}
+
+/* 거르기 */
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px;scrollbar-width:none}
+.filters button{flex:none;min-height:40px;border-radius:999px;padding:6px 14px;font-size:14.5px;background:var(--panel)}
+.filters button[aria-pressed=true]{background:var(--panel2);border-color:var(--red);color:#fff}
+.filters .n{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--mute);margin-left:5px}
+
+/* 목록 */
+.month{font:700 14px 'IBM Plex Sans KR',sans-serif;color:var(--brass);letter-spacing:.04em;margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+.month::after{content:'';flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);transition:border-color .2s,transform .2s}
+.card:hover{border-color:#6a4a4e;transform:translateY(-2px)}
+.card .th{aspect-ratio:16/9}
+.card .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:20px;color:#fff}
+.card .lede{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{margin-top:auto}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .card{flex-direction:row;align-items:stretch}
+  .card .th{flex:none;width:38%;aspect-ratio:auto;min-height:118px}
+  .card .th .ph{font-size:40px}
+  .card .tx{padding:10px 12px}
+  .card h3{font-size:17.5px}
+  .card .lede{font-size:13.5px}
+}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute);text-align:center}
+
+/* 보관 */
+.vault{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:34px 0 10px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px}
+.box h2{font:700 16px 'IBM Plex Sans KR',sans-serif;color:#fff;margin-bottom:6px}
+.box p{color:var(--mute);font-size:14px;margin-bottom:10px}
+.box .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box .msg{font-size:13.5px;color:var(--brass);min-height:1.4em;margin-top:8px}
+.bar{height:6px;border-radius:3px;background:#2c2022;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+@media(max-width:760px){.vault{grid-template-columns:minmax(0,1fr)}}
+footer{color:#8f7f7a;font-size:13px;padding-top:6px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+footer p{max-width:72ch;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a1d1f;border:1px solid var(--line);color:#fff;border-radius:12px;padding:10px 16px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:50}
+@media(prefers-reduced-motion:reduce){.card,.feat{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand"><img src="icons/favicon.svg" alt="" width="48" height="48"><div><h1>사건 서재</h1><p class="sub">평일 아침마다 한 편씩 도착하는 1인용 추리 사건</p></div></div>
+  <div class="tools"><span class="net" id="net" hidden>오프라인</span><button type="button" id="install" class="primary" hidden>앱으로 설치</button></div>
+</header>
+
+<main class="wrap">
+  <section class="hint" id="iosHint" hidden aria-labelledby="iosHintH">
+    <h2 id="iosHintH">아이폰에서는 홈 화면에 추가해서 쓰세요</h2>
+    <ol>
+      <li>Safari 아래쪽의 <b>공유</b> 버튼 <svg class="share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>을 누릅니다. 안 보이면 <b>•••</b>를 먼저 누릅니다.</li>
+      <li>목록에서 <b>홈 화면에 추가</b>를 고릅니다.</li>
+      <li><b>웹 앱으로 열기</b>가 켜진 채로 <b>추가</b>를 누릅니다.</li>
+    </ol>
+    <p class="why">그다음부터는 홈 화면의 <b>사건 서재</b> 아이콘으로 여세요. 아이폰은 Safari와 홈 화면 앱의 기록을 따로 저장해서, 섞어 쓰면 진행 기록과 메모가 나뉩니다.</p>
+    <button type="button" class="x" id="iosHintX">닫기</button>
+  </section>
+
+  <a class="cont" id="cont" hidden></a>
+
+  <section id="featWrap" aria-labelledby="featH">
+    <div class="sec-h"><h2 id="featH">오늘의 사건</h2><span class="aside" id="featAside"></span></div>
+    <div id="feat"><div class="empty">사건 목록을 불러오는 중…</div></div>
+  </section>
+
+  <section aria-labelledby="statsH">
+    <h2 id="statsH" class="sec-h" style="font-size:0;margin:0">내 기록</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section aria-labelledby="listH">
+    <div class="sec-h"><h2 id="listH">사건 목록</h2></div>
+    <div class="filters" id="filters" role="group" aria-label="사건 거르기">
+      <button type="button" data-f="all">지난 사건<span class="n"></span></button>
+      <button type="button" data-f="new">안 푼 사건<span class="n"></span></button>
+      <button type="button" data-f="play">진행 중<span class="n"></span></button>
+      <button type="button" data-f="done">해결<span class="n"></span></button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section class="vault" aria-label="보관과 기록">
+    <div class="box">
+      <h2>오프라인 보관</h2>
+      <p id="offTxt">한 번 연 사건은 인터넷 없이도 열립니다. 최신 사건 두 편은 서재를 열 때 미리 받아 둡니다.</p>
+      <div class="row"><button type="button" id="getAll">안 받은 사건 모두 받기</button></div>
+      <div class="bar" id="getBar" hidden><i></i></div>
+      <div class="msg" id="getMsg" role="status"></div>
+    </div>
+    <div class="box">
+      <h2>기록 옮기기</h2>
+      <p>진행 기록과 메모는 이 기기의 이 앱에만 저장됩니다. 다른 기기나 브라우저로 옮기려면 파일로 내보낸 뒤 그쪽에서 가져오세요.</p>
+      <div class="row"><button type="button" id="exp">기록 내보내기</button><button type="button" id="impBtn">기록 가져오기</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
+      <div class="msg" id="expMsg" role="status"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>새 사건은 평일 아침에 도착합니다. 인터넷에 연결된 상태로 서재를 열면 목록이 새로 바뀝니다.</p>
+  <p id="ver"></p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const PAGES = 'pages-v1';            /* sw.js 와 같은 이름 */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const read = k => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const W = '일월화수목금토';
+const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return `${m}월 ${dd}일 (${W[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]})`; };
+const fmtDur = s => { const m = Math.max(0, Math.round((s || 0) / 60)); return m < 60 ? `${m}분` : `${Math.floor(m / 60)}시간 ${m % 60}분`; };
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const OFF_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7m-3-3 3 3 3-3M3 11v2h10v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let CASES = [], CACHED = new Set(), FILTER = read('lib.filter') || 'all';
+const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
+
+/* ---------- 서비스 워커 ---------- */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p && standalone()) navigator.storage.persist(); }); } catch (e) { }
+
+/* ---------- 연결 상태 ---------- */
+const net = () => { $('#net').hidden = navigator.onLine; };
+addEventListener('online', () => { net(); load(); }); addEventListener('offline', net); net();
+
+/* ---------- 설치 ---------- */
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = standalone(); });
+addEventListener('appinstalled', () => { deferred = null; $('#install').hidden = true; toast('홈 화면에 설치했습니다'); });
+$('#install').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) { } deferred = null; $('#install').hidden = true; });
+if (isIOS && !standalone() && read('lib.iosHint') !== 'off') $('#iosHint').hidden = false;
+$('#iosHintX').addEventListener('click', () => { $('#iosHint').hidden = true; write('lib.iosHint', 'off'); });
+
+/* ---------- 상태 읽기 ---------- */
+function statusOf(c) {
+  const st = read(c.lskey + 'state'), w = read(c.lskey + 'watch'), seen = (read('lib.seen') || {})[c.id];
+  if (st && st.done) return st.done.giveUp ? { k: 'gave', time: st.done.time || 0, seen } : { k: 'done', score: st.done.score, max: c.max || 15, time: st.done.time || 0, seen };
+  const started = (w && (w.started || w.acc > 0)) || (st && ((st.asked && st.asked.length) || st.hints || st.stage > 1));
+  if (started) return { k: 'play', stage: (st && st.stage) || 1, time: (w && w.acc) || 0, seen };
+  return { k: 'new', seen };
+}
+const chip = s => s.k === 'done' ? `<span class="st done">해결 ${s.score}/${s.max}</span>`
+  : s.k === 'gave' ? '<span class="st gave">정답 확인함</span>'
+  : s.k === 'play' ? `<span class="st play">진행 중 · ${s.stage}단계</span>`
+  : `<span class="st new">새 사건</span>${s.seen ? '' : ' <span class="dot" title="아직 열어 보지 않음"></span>'}`;
+const diffB = d => `<span class="diff${/매우/.test(d) ? ' x' : ''}">${esc(d)}</span>`;
+const thumb = (c, eager) => `<div class="th">${c.thumb ? `<img src="${esc(c.thumb)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : `<div class="ph">${esc((c.title || '?').trim()[0])}</div>`}${c.tag ? `<span class="tag">${esc(c.tag)}</span>` : ''}</div>`;
+const offMark = c => CACHED.has(c.file) ? `<span class="off" title="인터넷 없이 열 수 있음">${OFF_IC}보관됨</span>` : '';
+
+function card(c) {
+  const s = statusOf(c), today = c.date === kstToday();
+  return `<a class="card" href="${esc(c.file)}" data-id="${esc(c.id)}">${thumb(c)}<div class="tx">
+<div class="meta"><span class="date">${fmtDate(c.date)}</span>${today ? '<span class="today">오늘</span>' : ''}${diffB(c.diff)}</div>
+<h3>${esc(c.title)}</h3><p class="lede">${esc(c.setting || c.lede || '')}</p>
+<div class="foot">${chip(s)}${s.time ? `<span>${fmtDur(s.time)}</span>` : (c.minutes ? `<span>예상 ${esc(c.minutes)}</span>` : '')}${offMark(c)}</div></div></a>`;
+}
+
+function render() {
+  const all = CASES;
+  if (!all.length) { put($('#feat'), '<div class="empty">아직 도착한 사건이 없습니다.</div>'); return; }
+  const S = new Map(all.map(c => [c.id, statusOf(c)]));
+  /* 이어서 하기: 가장 최근에 연 진행 중 사건 */
+  const playing = all.filter(c => S.get(c.id).k === 'play').sort((a, b) => (S.get(b.id).seen || 0) - (S.get(a.id).seen || 0));
+  const cont = $('#cont');
+  if (playing.length) {
+    const c = playing[0], s = S.get(c.id);
+    cont.href = c.file; cont.hidden = false;
+    put(cont, `<div><div class="k">이어서 하기</div><b>${esc(c.title)}</b><div class="m">${s.stage}단계 · 플레이 ${fmtDur(s.time)}${playing.length > 1 ? ` · 진행 중인 사건 ${playing.length}편` : ''}</div></div><span class="go" aria-hidden="true">→</span>`);
+  } else cont.hidden = true;
+  /* 오늘의 사건 = 가장 최근 사건 */
+  const f = all[0], fs = S.get(f.id), isToday = f.date === kstToday();
+  $('#featH').textContent = isToday ? '오늘의 사건' : '최신 사건';
+  $('#featAside').textContent = isToday ? '오늘 아침 도착' : fmtDate(f.date) + ' 도착';
+  const cta = fs.k === 'done' ? `<span class="cta ghost">해설 다시 보기 →</span>` : fs.k === 'play' ? '<span class="cta">이어서 풀기 →</span>' : '<span class="cta">사건 펼치기 →</span>';
+  put($('#feat'), `<a class="feat" href="${esc(f.file)}" data-id="${esc(f.id)}">${thumb(f, true)}<div class="tx">
+<div class="meta"><span class="date">${fmtDate(f.date)}</span>${diffB(f.diff)}${chip(fs)}</div>
+<h3>${esc(f.title)}</h3><p class="lede">${esc(f.lede || '')}</p>
+<div class="foot">${f.setting ? `<span>${esc(f.setting)}</span>` : ''}${f.minutes ? `<span>예상 ${esc(f.minutes)}</span>` : ''}${fs.time ? `<span>플레이 ${fmtDur(fs.time)}</span>` : ''}${offMark(f)}</div>${cta}</div></a>`);
+  /* 기록 */
+  const done = all.filter(c => S.get(c.id).k === 'done'), scores = done.map(c => S.get(c.id).score);
+  const total = all.reduce((t, c) => t + (S.get(c.id).time || 0), 0);
+  const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  put($('#stats'), `<div class="stat"><div class="l">해결한 사건</div><div class="v">${done.length}<small> / ${all.length}</small></div></div>
+<div class="stat"><div class="l">평균 점수</div><div class="v">${avg == null ? '—' : avg.toFixed(1)}<small>${avg == null ? '' : ' / ' + (all[0].max || 15)}</small></div></div>
+<div class="stat"><div class="l">만점</div><div class="v">${done.filter(c => S.get(c.id).score >= (c.max || 15)).length}<small> 편</small></div></div>
+<div class="stat"><div class="l">총 플레이 시간</div><div class="v" style="font-size:18px">${total ? fmtDur(total) : '—'}</div></div>`);
+  /* 거르기 */
+  const K = { all: c => true, new: c => S.get(c.id).k === 'new', play: c => S.get(c.id).k === 'play', done: c => /done|gave/.test(S.get(c.id).k) };
+  $$('#filters button').forEach(b => { const f = b.dataset.f; b.setAttribute('aria-pressed', f === FILTER); b.querySelector('.n').textContent = all.filter(c => f === 'all' ? c !== all[0] : K[f](c)).length; });
+  const rest = all.filter(c => FILTER === 'all' ? c !== f : K[FILTER](c));
+  if (!rest.length) { put($('#list'), `<div class="empty">${FILTER === 'all' ? '지난 사건은 여기에 쌓입니다.' : '해당하는 사건이 없습니다.'}</div>`); return; }
+  let html = '', mon = '';
+  for (const c of rest) {
+    const m = c.date.slice(0, 7);
+    if (m !== mon) { if (mon) html += '</div>'; mon = m; html += `<div class="month">${+m.slice(0, 4)}년 ${+m.slice(5)}월</div><div class="grid">`; }
+    html += card(c);
+  }
+  put($('#list'), html + '</div>');
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; FILTER = b.dataset.f; write('lib.filter', FILTER); render(); });
+
+/* ---------- 오프라인 보관 ---------- */
+async function scanCache() {
+  if (!('caches' in window)) return;
+  try { const c = await caches.open(PAGES); const keys = await c.keys(); CACHED = new Set(keys.map(r => new URL(r.url).pathname.split('/').slice(-2).join('/'))); } catch (e) { }
+}
+const need = list => list.filter(c => !CACHED.has(c.file));
+function offUi() {
+  const miss = need(CASES), mb = miss.reduce((t, c) => t + (c.bytes || 0) + (c.thumbBytes || 0), 0) / 1048576;
+  const b = $('#getAll');
+  if (!('caches' in window)) { b.disabled = true; $('#getMsg').textContent = '이 브라우저는 오프라인 보관을 지원하지 않습니다.'; return; }
+  b.disabled = !miss.length || !navigator.onLine;
+  b.textContent = miss.length ? `안 받은 사건 ${miss.length}편 받기${mb ? ` (약 ${mb < 0.1 ? 0.1 : mb.toFixed(1)}MB)` : ''}` : '모든 사건을 보관했습니다';
+}
+async function warm(list, show) {
+  if (!('caches' in window) || !navigator.onLine) return 0;
+  const c = await caches.open(PAGES); let n = 0;
+  const bar = $('#getBar'), i = bar.querySelector('i');
+  if (show) { bar.hidden = false; i.style.width = '0'; }
+  for (const x of list) {
+    for (const u of [x.file, x.thumb].filter(Boolean)) {
+      try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(u, r); } catch (e) { }
+    }
+    n++; if (show) { i.style.width = (100 * n / list.length) + '%'; $('#getMsg').textContent = `${n} / ${list.length}편 받는 중…`; }
+  }
+  await scanCache(); return n;
+}
+$('#getAll').addEventListener('click', async () => {
+  const miss = need(CASES); if (!miss.length) return;
+  $('#getAll').disabled = true;
+  const n = await warm(miss, true);
+  $('#getMsg').textContent = `${n}편을 보관했습니다. 이제 인터넷 없이도 열 수 있습니다.`;
+  setTimeout(() => { $('#getBar').hidden = true; }, 1200);
+  render(); offUi();
+});
+
+/* ---------- 기록 옮기기 ---------- */
+const MINE = k => /^(solo\.|lib\.)/.test(k);
+$('#exp').addEventListener('click', async () => {
+  const items = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (MINE(k)) items[k] = localStorage.getItem(k); }
+  const n = Object.keys(items).length;
+  if (!n) { $('#expMsg').textContent = '아직 내보낼 기록이 없습니다.'; return; }
+  const name = `사건서재-기록-${kstToday()}.json`;
+  const blob = new Blob([JSON.stringify({ app: '사건 서재', v: 1, at: new Date().toISOString(), items })], { type: 'application/json' });
+  const mobile = matchMedia('(pointer: coarse)').matches;
+  try {
+    const file = new File([blob], name, { type: 'application/json' });
+    if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: '사건 서재 기록' }); $('#expMsg').textContent = '기록 파일을 보냈습니다.'; return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('#expMsg').textContent = `기록 ${n}개 항목을 파일로 저장했습니다.`;
+});
+$('#impBtn').addEventListener('click', () => $('#imp').click());
+$('#imp').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()); if (!d || !d.items) throw new Error('형식');
+    const ks = Object.keys(d.items).filter(MINE);
+    if (!confirm(`기록 ${ks.length}개 항목을 가져옵니다. 같은 사건의 기록은 가져온 것으로 바뀝니다. 계속할까요?`)) return;
+    ks.forEach(k => { try { localStorage.setItem(k, d.items[k]); } catch (er) { } });
+    $('#expMsg').textContent = `기록 ${ks.length}개 항목을 가져왔습니다.`; render();
+  } catch (er) { $('#expMsg').textContent = '사건 서재 기록 파일이 아닙니다.'; }
+});
+
+/* ---------- 알림 ---------- */
+let tt = null;
+function toast(t) { let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => { el.hidden = true; }, 2600); }
+
+/* ---------- 불러오기 ---------- */
+async function load() {
+  let J = null;
+  try { const r = await fetch('cases.json', { cache: 'no-cache' }); if (r.ok) J = await r.json(); } catch (e) { }
+  if (!J || !Array.isArray(J.cases)) { if (!CASES.length) $('#feat').innerHTML = '<div class="empty">사건 목록을 불러오지 못했습니다. 인터넷에 연결된 상태에서 한 번 열어 주세요.</div>'; return; }
+  CASES = J.cases.slice().sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)));
+  $('#ver').textContent = `사건 ${CASES.length}편 · 목록 갱신 ${J.updated ? J.updated.slice(0, 16).replace('T', ' ') : ''}`;
+  await scanCache(); render(); offUi();
+  /* 최신 사건 두 편은 미리 받아 둔다 */
+  const miss = need(CASES.slice(0, 2)); if (miss.length) { await warm(miss, false); render(); offUi(); }
+}
+addEventListener('pageshow', e => { if (e.persisted) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && CASES.length) render(); });
+load();
+})();
+</script>
+</body>
+</html>
