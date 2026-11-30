@@ -35,8 +35,39 @@
    "added": "2026-12-01T00:07:44+09:00"
   }
  ],
- "updated": "2026-12-01T00:36:36+09:00",
+ "updated": "2026-12-01T01:11:23+09:00",
  "mp": [
+  {
+   "id": "c10",
+   "game": "snow",
+   "title": "눈은 두 번 내렸다",
+   "diff": "매우 어려움",
+   "format": "4인 2팀",
+   "players": "8인",
+   "minutes": "약 85분",
+   "date": "2026-11-29",
+   "lede": "노천탕의 물은 밤새 따뜻했다. 그래서 몸은 아무것도 말해 주지 않았다. 말해 준 것은 눈이었다.",
+   "setting": "폭설에 갇힌 산속 온천 료칸의 노천탕",
+   "player": "mp/snow-4p2t/player.html",
+   "gm": "mp/snow-4p2t/gm.bin",
+   "wrap": {
+    "epk": {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "peyz_ClmQrploMYr7pR7L0EGSAr36keREIimdCcPNVA",
+     "y": "f41KKfBlD2G9FTsSYOVOpotBqgSvd63XEX6idmKsNC8"
+    },
+    "iv": "WWrFqDV57YDQGx/d",
+    "ct": "m947SZj/vkEma6m6oWiMyhBnhRph3fABchYgu7OmlwePL3ZMyHoReCxhLJk2F1nu"
+   },
+   "lskey": "snowtwice",
+   "thumb": "thumbs/mp-snow-4p2t.jpg",
+   "thumbBytes": 17038,
+   "bytes": 184206,
+   "gmBytes": 37294,
+   "sha": "5b2d2f9a9988",
+   "added": "2026-12-01T01:11:23+09:00"
+  },
   {
    "id": "c9",
    "game": "tunnel",
@@ -54,19 +85,112 @@
     "epk": {
      "kty": "EC",
      "crv": "P-256",
-     "x": "kj9hv529DEbJie218x0_gci0jLjI52O-Bu94isCO1Is",
-     "y": "OiaWUDZH50JOrgnLq5019wzXBICSJrN-nXw0Zhr5mRo"
+     "x": "JCy2tJN8Ane9EtVXX2SfFH0kD07-XiUddJHXbfuOt3Q",
+     "y": "dXPFDw80hOt7NL0LSbhp1t1_tsR3V0z5YYilqO7LwZk"
     },
-    "iv": "urlvF/yPHliwdjot",
-    "ct": "MdH+rIsP77z4sDtoW8kxM6zWlo5tUBQc7cLdxMSP01f0zwq3Xto2WlJJltKdzF+7"
+    "iv": "z732nVOVQDmoRpKw",
+    "ct": "4Oi58rKIzkn+b03Bc/VTDVFBUwrH8Q9cPxyKBlRbjo+MbQlWoEbUkhbv7lrlZhR7"
    },
    "lskey": "tunnel3x2",
    "thumb": "thumbs/mp-tunnel-4p2t.jpg",
-   "thumbBytes": 21068,
+   "thumbBytes": 21208,
    "bytes": 178478,
-   "gmBytes": 38642,
-   "sha": "9072dda655e5",
+   "gmBytes": 38710,
+   "sha": "b4614e349f8a",
    "added": "2026-12-01T00:36:36+09:00"
+  },
+  {
+   "id": "c7",
+   "game": "bell",
+   "title": "종지기는 열두 번 치지 않았다",
+   "diff": "어려움",
+   "format": "4인 2팀",
+   "players": "8인",
+   "minutes": "약 85분",
+   "date": "2026-11-28",
+   "lede": "그날 밤, 그를 죽이려던 사람은 넷이었다. 그를 죽인 사람은 하나다.",
+   "setting": "폭풍에 고립된 섬, 자동인형 장인의 저택",
+   "player": "mp/bell-4p2t/player.html",
+   "gm": "mp/bell-4p2t/gm.bin",
+   "wrap": {
+    "epk": {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "Gqj-EzYj5k2tkGcyrW4YDSmle2v1i-OO3EOni4S82Mg",
+     "y": "sfYwjZy7hWwXl7yOKLVE8_JYvLzssGjb7kfFXdiGepU"
+    },
+    "iv": "G9hDrAC92wmqmYfy",
+    "ct": "NCQvTiY/g7ZJXdE9k9plYpY9HuTB/Syv5gyNa4RDxZIT/LjATZ5N7zNxvU5nHonX"
+   },
+   "lskey": "bell1212x2",
+   "thumb": "thumbs/mp-bell-4p2t.jpg",
+   "thumbBytes": 20028,
+   "bytes": 191633,
+   "gmBytes": 38511,
+   "sha": "f3b5169a6f92",
+   "added": "2026-12-01T01:11:17+09:00"
+  },
+  {
+   "id": "c8",
+   "game": "curtain",
+   "title": "커튼콜에 그녀는 없었다",
+   "diff": "어려움",
+   "format": "4인 2팀",
+   "players": "8인",
+   "minutes": "약 85분",
+   "date": "2026-11-28",
+   "lede": "막이 오르자 그녀의 자리에 모래주머니가 떨어졌다. 그녀는 이미 거기 없었다.",
+   "setting": "연극 마지막 공연, 커튼콜에 나오지 않은 주연 배우",
+   "player": "mp/curtain-4p2t/player.html",
+   "gm": "mp/curtain-4p2t/gm.bin",
+   "wrap": {
+    "epk": {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "D7z0AoYzyKIkDyPc-ohTav0vTTg8CLYfpN7_2DapnPA",
+     "y": "a_QBEiXl6vPt6gyNEO9KfgMJHGoai0-pe2mM22wmGiQ"
+    },
+    "iv": "TpVK2fTxUVOPClO+",
+    "ct": "LY5MK2lGyhDqpX+U9Lr/O9iWOG82JwWYnfq4jR6e6RcdZZ3CSlPaHY9tSZ6GVRX6"
+   },
+   "lskey": "curtain2200x2",
+   "thumb": "thumbs/mp-curtain-4p2t.jpg",
+   "thumbBytes": 18226,
+   "bytes": 167722,
+   "gmBytes": 37972,
+   "sha": "8e8c8d5b6426",
+   "added": "2026-12-01T01:11:14+09:00"
+  },
+  {
+   "id": "c6",
+   "game": "curtain",
+   "title": "커튼콜에 그녀는 없었다",
+   "diff": "어려움",
+   "format": "2인 4팀",
+   "players": "8인",
+   "minutes": "약 85분",
+   "date": "2026-11-27",
+   "lede": "막이 오르자 그녀의 자리에 모래주머니가 떨어졌다. 그녀는 이미 거기 없었다.",
+   "setting": "연극 마지막 공연, 커튼콜에 나오지 않은 주연 배우",
+   "player": "mp/curtain-2p4t/player.html",
+   "gm": "mp/curtain-2p4t/gm.bin",
+   "wrap": {
+    "epk": {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "Or6usCWRH4V_puT1gucWvWJvBQliOm1HRxryVwvY95Q",
+     "y": "f-PlfC_wYTp8U-HVGxhYCcLo7ZECuiaRg0KQmqytqvM"
+    },
+    "iv": "VX54DwfmqJdwVLqF",
+    "ct": "anrnu8QPu+J8qQUzHe8ojaguzERRpNpLy3Szdq9OcY8MIr+8KseWt7eYQdMIA6IE"
+   },
+   "lskey": "curtain2200",
+   "thumb": "thumbs/mp-curtain-2p4t.jpg",
+   "thumbBytes": 18321,
+   "bytes": 208017,
+   "gmBytes": 37975,
+   "sha": "157ea870361f",
+   "added": "2026-12-01T01:11:11+09:00"
   }
  ]
 }
