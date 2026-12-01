@@ -5,7 +5,7 @@
    - GM 잠금 정보(mp/lock.json): 인터넷 우선
    - 글꼴·three.js: 한 번 받으면 저장본 사용
    VERSION은 tools/lib_add.mjs가 서재 파일이 바뀔 때마다 새로 찍는다. */
-const VERSION = '8bac60486b';
+const VERSION = '03810bf059';
 const SHELL = 'shell-' + VERSION, PAGES = 'pages-v1', EXT = 'ext-v1';
 const BASE = new URL('./', self.location).href;
 const SHELL_URLS = ['./', 'gm.js', 'mp/gm.html', 'manifest.webmanifest', 'icons/favicon.svg', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
