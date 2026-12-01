@@ -423,6 +423,31 @@ html.m .memo-tools button{flex:1}
 .person details.intro>p{margin:0;padding:2px 14px 14px;font-size:15.5px;line-height:1.7}
 .cb-intro-bar{display:flex;justify-content:flex-end;margin:-4px 0 12px}
 .cb-intro-bar button{min-height:40px;font-size:14px;padding:6px 14px}</style>
+<style id="cb-cam3d-css">.fig3d.grabbing{cursor:grabbing}.fig3d.panning{cursor:move}
+.fig3d canvas{outline:none}.fig3d canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--brass)}
+.cam-pad{position:absolute;right:10px;bottom:10px;z-index:3;display:grid;grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px;border-radius:14px;background:rgba(12,8,9,.58);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+.cam-pad button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f4ece6;font:600 16px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer;touch-action:none;transition:background .12s,border-color .12s}
+.cam-pad button:hover{background:rgba(255,255,255,.15)}
+.cam-pad button.on,.cam-pad button:active{background:rgba(242,194,48,.32);border-color:#f2c230;color:#fff}
+.cam-pad button:focus-visible{outline:2px solid #f2c230;outline-offset:1px}
+.cam-pad [data-cam=center]{color:#f2c230;font-size:18px}
+.cam-pad [data-cam=rotl],.cam-pad [data-cam=rotr]{font-size:20px}
+html.m .cam-pad{right:8px;bottom:8px;grid-template-columns:repeat(3,34px);grid-auto-rows:34px;gap:3px;padding:5px;border-radius:12px}
+html.m .cam-pad button{width:34px;height:34px;font-size:15px;border-radius:9px}
+html.m .cam-pad [data-cam=rotl],html.m .cam-pad [data-cam=rotr]{font-size:19px}
+.ctl.cam-ctl{align-items:center}
+.cam-ctl .cam-views{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 auto}
+.cam-ctl .cam-lab{font-size:13px;color:var(--mute);margin-right:2px}
+.cam-ctl [data-cam=reset]{margin-left:auto}
+.cam-ctl .cam-help{flex-basis:100%;grid-column:1/-1;margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--mute)}
+.cam-pad.in-ctl{position:static;align-self:start;background:var(--panel);border-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.m .ctl.cam-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:stretch}
+html.m .cam-ctl .cam-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+html.m .cam-ctl .cam-lab{display:none}
+html.m .cam-ctl .cam-views button{min-height:0;height:auto;padding:6px 4px;font-size:14px}
+html.m .cam-ctl [data-cam=reset]{margin-left:0}
+html.m .cam-pad.in-ctl{grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px}
+html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 <!--cb-lib-head--><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><!--/cb-lib-head-->
 </head>
 <body>
@@ -547,7 +572,7 @@ html.m .memo-tools button{flex:1}
 
 <section class="view wrap" id="scene" data-view="scene" hidden>
   <h2>현장</h2>
-  <p class="note">강릉 도착 직후 7호차와 8호차입니다. 지붕을 걷어 냈고, 북쪽 벽(복도 쪽)은 반투명하게 그렸습니다. 아래쪽이 남쪽입니다. 드래그로 돌리고, 휠이나 두 손가락으로 확대하세요. 노란 증거 표지나 물건을 누르면 설명이 뜹니다.</p>
+  <p class="note">강릉 도착 직후 7호차와 8호차입니다. 지붕을 걷어 냈고, 북쪽 벽(복도 쪽)은 반투명하게 그렸습니다. 아래쪽이 남쪽입니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
   <div class="scene-wrap">
     <div>
       <div class="fig3d" id="fig3d"><div class="fallback" id="fallback3d">3D 현장을 불러오는 중…</div></div>
@@ -1455,44 +1480,225 @@ function init3d(){
     g.traverse(o=>{ if(o.isMesh && o.material && o.material.emissive){ if(on){ if(o.userData.e0===undefined) o.userData.e0=o.material.emissive.getHex(); o.material.emissive.setHex(0x553a10);} else if(o.userData.e0!==undefined){ o.material.emissive.setHex(o.userData.e0);} } });
   }
   window.__hl=(key)=>{ if(hlKey) setGlow(hlKey,false); hlKey=key; setGlow(key,true); draw(); };
-  function placeCam(){
-    cam.position.set(target.x+sph.r*Math.sin(sph.ph)*Math.sin(sph.th), target.y+sph.r*Math.cos(sph.ph), target.z+sph.r*Math.sin(sph.ph)*Math.cos(sph.th));
-    cam.lookAt(target);
-  }
+  /*cb-cam3d*/
+  /* 3D 시점 조작. 원본은 engine/cam3d.js — build.mjs와 서재 올리기(lib_add·mp_add) 때 tools/page_upgrade.mjs가 이 자리에 넣는다.
+     돌리기: 한 손가락 · 마우스 왼쪽 드래그 · Q/E        옮기기(보는 곳): 두 손가락 · 마우스 오른쪽(또는 Shift) 드래그 · 방향키/WASD · 이동 버튼
+     확대: 두 손가락 벌리기 · 휠(마우스가 가리키는 곳으로) · +/−   두 번 누르기: 그곳을 가운데에 두고 가까이
+     표지·물건을 누르거나 목록에서 고르면 그곳으로 시점이 옮겨진다.
+     사건별 장면 코드와 이름이 겹치지 않도록 모두 CB3 안에 둔다. */
+  const CB3=(()=>{
+    const el=renderer.domElement, V3=T.Vector3;
+    const tgt0=target.clone();
+    const RLO=Math.max(0.6,RMIN*0.6);
+    const clampR=r=>Math.min(RMAX,Math.max(RLO,r));
+    const FOCUS_R=Math.min(RMAX,Math.max(RMIN,home.r*0.5));
+    const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const SIDE={v0:0,v2:Math.PI,v3:-Math.PI/2,v1:Math.PI/2};
+    /* 보는 곳이 장면 밖(빈 하늘·바다)으로 나가지 않게: 살펴볼 곳(표지·물건)이 있는 범위 + 여유, 장면 물체가 있는 범위 안 */
+    const tb=new T.Box3(), SB=new T.Box3(), AB=new T.Box3();
+    scene.updateMatrixWorld(true);
+    scene.traverse(o=>{ if(o.isMesh){ tb.setFromObject(o); if(!tb.isEmpty()) AB.union(tb); } });
+    clickable.forEach(o=>{ tb.setFromObject(o); if(!tb.isEmpty()) SB.union(tb); });
+    SB.expandByPoint(tgt0); AB.expandByPoint(tgt0);
+    const sz=SB.getSize(new V3()), mg=Math.max(1,0.06*Math.max(sz.x,sz.z),home.r*0.08);
+    SB.expandByVector(new V3(mg,mg*0.5,mg)).intersect(AB);
+    const lim=RMAX*0.7;
+    const lo=new V3(Math.max(SB.min.x,tgt0.x-lim),SB.min.y,Math.max(SB.min.z,tgt0.z-lim));
+    const hi=new V3(Math.min(SB.max.x,tgt0.x+lim),SB.max.y,Math.min(SB.max.z,tgt0.z+lim));
+    if(!(lo.x<=hi.x&&lo.y<=hi.y&&lo.z<=hi.z)){ lo.set(tgt0.x-lim,tgt0.y-lim,tgt0.z-lim); hi.set(tgt0.x+lim,tgt0.y+lim,tgt0.z+lim); }
+    const clampT=v=>{ v.x=Math.min(hi.x,Math.max(lo.x,v.x)); v.y=Math.min(hi.y,Math.max(lo.y,v.y)); v.z=Math.min(hi.z,Math.max(lo.z,v.z)); return v; };
+    /* 지금 보는 곳(돌리는 중심) 표시 */
+    const ring=new T.Mesh(new T.RingGeometry(0.62,1,48),new T.MeshBasicMaterial({color:0xf2c230,transparent:true,opacity:.9,depthTest:false,depthWrite:false,side:T.DoubleSide}));
+    ring.rotation.x=-Math.PI/2; ring.renderOrder=20; ring.visible=false; scene.add(ring);
+    let ringT=0, raf=0, tw=0;
+    const ringOn=()=>{ clearTimeout(ringT); ring.visible=true; };
+    const ringOff=ms=>{ clearTimeout(ringT); ringT=setTimeout(()=>{ ring.visible=false; req(); },ms===undefined?900:ms); };
+    const req=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; draw(); }); };
+    function place(){
+      const s=Math.sin(sph.ph);
+      cam.position.set(target.x+sph.r*s*Math.sin(sph.th), target.y+sph.r*Math.cos(sph.ph), target.z+sph.r*s*Math.cos(sph.th));
+      cam.lookAt(target);
+      ring.position.copy(target); const k=sph.r*0.026; ring.scale.set(k,k,k);
+    }
+    /* 부드럽게 옮기기 */
+    const stop=()=>{ if(tw){ cancelAnimationFrame(tw); tw=0; } };
+    function go(to,ms){
+      stop();
+      const f={t:target.clone(),th:sph.th,ph:sph.ph,r:sph.r};
+      const d={t:clampT((to.t||target).clone()),th:to.th===undefined?sph.th:to.th,ph:to.ph===undefined?sph.ph:to.ph,r:to.r===undefined?sph.r:clampR(to.r)};
+      const a=d.th-f.th; d.th=f.th+Math.atan2(Math.sin(a),Math.cos(a));
+      ms=RM?0:(ms||450);
+      const t0=performance.now(); ringOn();
+      const step=now=>{
+        const k=ms?Math.min(1,Math.max(0,(now-t0)/ms)):1, e=1-Math.pow(1-k,3);
+        target.lerpVectors(f.t,d.t,e); sph.th=f.th+(d.th-f.th)*e; sph.ph=f.ph+(d.ph-f.ph)*e; sph.r=f.r+(d.r-f.r)*e;
+        draw();
+        if(k<1) tw=requestAnimationFrame(step); else { tw=0; ringOff(); }
+      };
+      tw=requestAnimationFrame(step);
+    }
+    /* 옮기기·돌리기·확대 */
+    function moveBy(rt,fw){ const s=Math.sin(sph.th), c=Math.cos(sph.th); target.x+=rt*c-fw*s; target.z+=-rt*s-fw*c; clampT(target); }
+    const pxk=()=>2*sph.r*Math.tan(cam.fov*Math.PI/360)/Math.max(1,el.clientHeight);
+    function panBy(dx,dy){ const k=pxk(); moveBy(-dx*k, dy*k/Math.max(0.35,Math.cos(sph.ph))); }
+    function rotBy(dx,dy){ sph.th-=dx*0.008; sph.ph=Math.min(1.45,Math.max(0.08,sph.ph-dy*0.008)); }
+    const rc=new T.Raycaster(), ndc=new T.Vector2(), UP=new V3(0,1,0), pl=new T.Plane(), hitP=new V3();
+    function aim(cx,cy){ const r=el.getBoundingClientRect(); ndc.set(((cx-r.left)/r.width)*2-1, -((cy-r.top)/r.height)*2+1); place(); cam.updateMatrixWorld(); rc.setFromCamera(ndc,cam); }
+    function groundAt(cx,cy){ aim(cx,cy); pl.set(UP,-target.y); return rc.ray.intersectPlane(pl,hitP)?hitP.clone():null; }
+    function zoomBy(f,cx,cy){
+      const r1=clampR(sph.r*f), k=r1/sph.r;
+      if(cx!==undefined&&k!==1){ const P=groundAt(cx,cy); if(P&&P.distanceTo(target)<sph.r*2.5){ target.x=P.x+(target.x-P.x)*k; target.z=P.z+(target.z-P.z)*k; clampT(target); } }
+      sph.r=r1;
+    }
+    /* 누른 곳 찾기 */
+    const shown=o=>{ for(;o;o=o.parent) if(!o.visible) return false; return true; };
+    const keyOf=o=>{ for(;o;o=o.parent) if(o.userData&&o.userData.key) return o.userData.key; return null; };
+    function hits(cx,cy,list){ aim(cx,cy); return rc.intersectObjects(list,true).filter(h=>h.object!==ring&&shown(h.object)); }
+    let tapping=false, pend=0;
+    function tap(cx,cy){
+      const h=hits(cx,cy,clickable).find(h=>keyOf(h.object)); if(!h) return;
+      tapping=true; try{ showInfo(keyOf(h.object)); }finally{ tapping=false; }
+      /* 두 번 누르기일 수 있으니 잠깐 기다렸다가 옮긴다 */
+      const P=h.point.clone(); clearTimeout(pend); pend=setTimeout(()=>{ pend=0; go({t:P}); },300);
+    }
+    function dtap(cx,cy){
+      clearTimeout(pend); pend=0;
+      const h=hits(cx,cy,scene.children).find(h=>{ const o=h.object; if(o.isSprite) return !!keyOf(o); const m=o.material; return !(m&&m.transparent&&m.opacity<0.3); });
+      const P=h?h.point.clone():groundAt(cx,cy); if(!P) return;
+      go({t:P,r:Math.max(RLO,sph.r*0.55)},520);
+    }
+    function centerOf(key){
+      const ms=[], gs=[];
+      clickable.forEach(o=>{ if(o.userData.key!==key) return; if(o.isSprite) ms.push(o.getWorldPosition(new V3())); else { tb.setFromObject(o); if(!tb.isEmpty()) gs.push(tb.getCenter(new V3())); } });
+      const L=ms.length?ms:gs; if(!L.length) return null;
+      const c=new V3(); L.forEach(p=>c.add(p)); return c.multiplyScalar(1/L.length);
+    }
+    function bind(){
+      /* 목록·평면도에서 고른 곳으로 시점 옮기기 */
+      const hl0=window.__hl;
+      window.__hl=key=>{ hl0(key); if(tapping) return; const c=centerOf(key); if(c) go({t:c,r:Math.min(sph.r,FOCUS_R)}); };
+      /* 손가락·마우스 */
+      const ptrs=new Map(); let mode='rot', moved=0, multi=false, g2=null, last=null;
+      const pair=()=>{ const [a,b]=[...ptrs.values()]; return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}; };
+      el.__cam3d=()=>({t:[target.x,target.y,target.z],th:sph.th,ph:sph.ph,r:sph.r,ring:ring.visible,lo:[lo.x,lo.y,lo.z],hi:[hi.x,hi.y,hi.z]});   /* 점검용 */
+      el.tabIndex=0;
+      el.setAttribute('aria-label','3D 현장. 방향키로 보는 곳을 옮기고, Q와 E로 돌리고, 더하기·빼기로 확대합니다.');
+      el.addEventListener('contextmenu',e=>e.preventDefault());
+      el.addEventListener('mousedown',e=>{ if(e.button===1) e.preventDefault(); });
+      el.addEventListener('pointerdown',e=>{
+        stop(); clearTimeout(pend); pend=0; try{ el.setPointerCapture(e.pointerId); }catch(_){}
+        if(e.pointerType==='mouse') try{ el.focus({preventScroll:true}); }catch(_){}
+        ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(ptrs.size===1){ moved=0; multi=false; mode=(e.pointerType==='mouse'&&(e.button===1||e.button===2||e.shiftKey||e.ctrlKey||e.metaKey))?'pan':'rot'; }
+        else { multi=true; g2=pair(); }
+        fig.classList.add('grabbing'); fig.classList.toggle('panning',multi||mode==='pan');
+      });
+      el.addEventListener('pointermove',e=>{
+        const p=ptrs.get(e.pointerId); if(!p) return;
+        const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+        if(ptrs.size>=2){ const n=pair(); if(g2){ panBy(n.x-g2.x,n.y-g2.y); if(g2.d>8&&n.d>8) zoomBy(g2.d/n.d,n.x,n.y); } g2=n; moved=99; }
+        else if(multi) return;
+        else { moved+=Math.abs(dx)+Math.abs(dy); if(moved<4) return; if(mode==='pan') panBy(dx,dy); else rotBy(dx,dy); }
+        ringOn(); req();
+      });
+      const end=e=>{
+        if(!ptrs.has(e.pointerId)) return;
+        const single=ptrs.size===1&&!multi;
+        ptrs.delete(e.pointerId); try{ el.releasePointerCapture(e.pointerId); }catch(_){}
+        if(ptrs.size<2) g2=null;
+        if(single&&moved<6&&e.type==='pointerup'&&(e.pointerType!=='mouse'||e.button===0)){
+          const now=performance.now();
+          if(last&&now-last.t<330&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<30){ last=null; dtap(e.clientX,e.clientY); }
+          else { last={t:now,x:e.clientX,y:e.clientY}; tap(e.clientX,e.clientY); }
+        }
+        if(!ptrs.size){ multi=false; fig.classList.remove('grabbing','panning'); ringOff(); }
+      };
+      el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+      el.addEventListener('wheel',e=>{
+        e.preventDefault(); stop();
+        const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+        zoomBy(Math.exp(Math.max(-300,Math.min(300,dy))*0.0012),e.clientX,e.clientY);
+        ringOn(); req(); ringOff();
+      },{passive:false});
+      /* 키보드 (3D 화면을 한 번 누른 뒤) */
+      el.addEventListener('keydown',e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey) return;
+        const c=e.code, st=sph.r*0.1;
+        if(c==='Digit0'||c==='Numpad0'||c==='Home'){ e.preventDefault(); e.stopPropagation(); go({t:tgt0,th:home.th,ph:home.ph,r:home.r}); return; }
+        let used=true;
+        if(c==='ArrowUp'||c==='KeyW') moveBy(0,st);
+        else if(c==='ArrowDown'||c==='KeyS') moveBy(0,-st);
+        else if(c==='ArrowLeft'||c==='KeyA') moveBy(-st,0);
+        else if(c==='ArrowRight'||c==='KeyD') moveBy(st,0);
+        else if(c==='KeyQ') sph.th+=0.15;
+        else if(c==='KeyE') sph.th-=0.15;
+        else if(c==='KeyR') sph.ph=Math.max(0.08,sph.ph-0.1);
+        else if(c==='KeyF') sph.ph=Math.min(1.45,sph.ph+0.1);
+        else if(c==='Equal'||c==='NumpadAdd') zoomBy(0.85);
+        else if(c==='Minus'||c==='NumpadSubtract') zoomBy(1/0.85);
+        else used=false;
+        if(used){ e.preventDefault(); e.stopPropagation(); stop(); ringOn(); req(); ringOff(); }
+      });
+      /* 화면 위 이동 버튼: 누르고 있으면 계속 */
+      const pad=document.createElement('div');
+      pad.className='cam-pad'; pad.setAttribute('role','group'); pad.setAttribute('aria-label','시점 옮기기');
+      pad.innerHTML=[['rotl','↺','왼쪽으로 돌리기'],['0,1','▲','앞으로 옮기기'],['in','＋','확대'],
+        ['-1,0','◀','왼쪽으로 옮기기'],['center','◎','가운데로'],['1,0','▶','오른쪽으로 옮기기'],
+        ['rotr','↻','오른쪽으로 돌리기'],['0,-1','▼','뒤로 옮기기'],['out','－','축소']]
+        .map(([a,t,l])=>`<button type="button" ${a.includes(',')?`data-mv="${a}"`:`data-cam="${a}"`} aria-label="${l}" title="${l}">${t}</button>`).join('');
+      fig.appendChild(pad);
+      const padAct=(b,dt)=>{
+        if(b.dataset.mv){ const v=b.dataset.mv.split(',').map(Number), s=sph.r*0.8*dt; moveBy(v[0]*s,v[1]*s); return; }
+        const a=b.dataset.cam;
+        if(a==='rotl') sph.th+=1.4*dt; else if(a==='rotr') sph.th-=1.4*dt;
+        else if(a==='in') zoomBy(Math.pow(0.45,dt)); else if(a==='out') zoomBy(Math.pow(1/0.45,dt));
+      };
+      let hold=0;
+      pad.addEventListener('pointerdown',e=>{
+        const b=e.target.closest('button'); if(!b) return;
+        e.preventDefault(); e.stopPropagation(); stop();
+        if(b.dataset.cam==='center'){ go({t:tgt0}); return; }
+        try{ b.setPointerCapture(e.pointerId); }catch(_){}
+        b.classList.add('on'); padAct(b,0.15); ringOn(); req();
+        const t0=performance.now()+260; let lt=0;
+        cancelAnimationFrame(hold);
+        const loop=now=>{ if(now>t0){ const dt=Math.min(0.05,(now-(lt||t0))/1000); lt=now; padAct(b,dt); ringOn(); draw(); } hold=requestAnimationFrame(loop); };
+        hold=requestAnimationFrame(loop);
+        const up=()=>{ cancelAnimationFrame(hold); hold=0; b.classList.remove('on'); ringOff(); ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.removeEventListener(t,up)); };
+        ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,up));
+      });
+      pad.addEventListener('click',e=>{   /* 키보드(Enter·Space)로 누른 경우 */
+        const b=e.target.closest('button'); if(!b||e.detail!==0) return;
+        stop(); if(b.dataset.cam==='center'){ go({t:tgt0}); return; }
+        padAct(b,0.15); ringOn(); req(); ringOff();
+      });
+      /* 아래 시점 버튼 */
+      const ctl=fig.nextElementSibling&&fig.nextElementSibling.classList.contains('ctl')?fig.nextElementSibling:null;
+      if(ctl){
+        ctl.classList.add('cam-ctl');
+        ctl.innerHTML='<div class="cam-views"><span class="cam-lab">시점</span>'+[['v0','앞에서'],['v2','뒤에서'],['top','위에서'],['v3','왼쪽에서'],['v1','오른쪽에서'],['reset','처음 시점']]
+          .map(([a,t])=>`<button type="button" data-cam="${a}">${t}</button>`).join('')+'</div>'
+          +(window.matchMedia&&matchMedia('(pointer: fine)').matches?'<p class="cam-help">마우스: 왼쪽 드래그로 돌리기 · 오른쪽 드래그(또는 Shift+드래그)로 옮기기 · 휠로 확대 · 더블클릭하면 그곳을 가까이<br>키보드(3D 화면을 누른 뒤): 방향키·WASD 옮기기 · Q/E 돌리기 · R/F 기울이기 · +/− 확대 · 0 처음 시점</p>':'');
+        ctl.addEventListener('click',e=>{
+          const b=e.target.closest('[data-cam]'); if(!b||!ctl.contains(b)||pad.contains(b)) return;
+          const a=b.dataset.cam;
+          if(a in SIDE) go({th:home.th+SIDE[a],ph:home.ph});
+          else if(a==='top'){ const atHome=target.distanceTo(tgt0)<0.05*home.r; go(atHome?{t:tgt0,th:0,ph:0.08,r:CAM.topR||home.r}:{th:0,ph:0.08}); }
+          else if(a==='reset') go({t:tgt0,th:home.th,ph:home.ph,r:home.r});
+        });
+      }
+      /* 휴대폰 화면에서는 이동 버튼을 3D 아래로 (장면을 가리지 않게) */
+      const placePad=()=>{ const inCtl=!!ctl&&document.documentElement.classList.contains('m'), want=inCtl?ctl:fig; if(pad.parentNode!==want) want.insertBefore(pad,want.firstChild); pad.classList.toggle('in-ctl',inCtl); };
+      placePad(); addEventListener('resize',placePad);
+    }
+    return {place,bind};
+  })();
+  function placeCam(){ CB3.place(); }
   function draw(){ placeCam(); renderer.render(scene,cam); }
   function resize(){ const w=fig.clientWidth,h=fig.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); draw(); }
   const ro=new ResizeObserver(resize); ro.observe(fig);
-  const ptrs=new Map(); let downAt=null, moved=0, pinch0=0;
-  const el=renderer.domElement;
-  el.addEventListener('pointerdown',e=>{ el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); downAt={x:e.clientX,y:e.clientY}; moved=0; if(ptrs.size===2){const [a,b]=[...ptrs.values()]; pinch0=Math.hypot(a.x-b.x,a.y-b.y);} fig.style.cursor='grabbing'; });
-  el.addEventListener('pointermove',e=>{
-    if(!ptrs.has(e.pointerId)) return;
-    const prev=ptrs.get(e.pointerId); const dx=e.clientX-prev.x, dy=e.clientY-prev.y;
-    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved+=Math.abs(dx)+Math.abs(dy);
-    if(ptrs.size===1){ sph.th-=dx*0.008; sph.ph=Math.min(1.45,Math.max(0.08,sph.ph-dy*0.008)); }
-    else if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch0){ sph.r=Math.min(RMAX,Math.max(RMIN,sph.r*pinch0/d)); } pinch0=d; }
-    draw();
-  });
-  el.addEventListener('pointerup',e=>{
-    if(ptrs.size===1 && moved<6 && downAt){
-      const r=el.getBoundingClientRect();
-      const v=new T.Vector2(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
-      const rc=new T.Raycaster(); rc.setFromCamera(v,cam);
-      const hits=rc.intersectObjects(clickable,true);
-      for(const h of hits){ let o=h.object; while(o && !o.userData.key) o=o.parent; if(o){ showInfo(o.userData.key); break; } }
-    }
-    ptrs.delete(e.pointerId); if(ptrs.size<2) pinch0=0; fig.style.cursor='grab';
-  });
-  el.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch0=0;});
-  el.addEventListener('wheel',e=>{ e.preventDefault(); sph.r=Math.min(RMAX,Math.max(RMIN,sph.r*(1+e.deltaY*0.0012))); draw(); },{passive:false});
-  $$('[data-cam]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.cam;
-    if(a==='left') sph.th+=0.35; if(a==='right') sph.th-=0.35;
-    if(a==='in') sph.r=Math.max(RMIN,sph.r*0.82); if(a==='out') sph.r=Math.min(RMAX,sph.r*1.2);
-    if(a==='top'){ sph.ph=0.08; sph.th=0; sph.r=CAM.topR||home.r; }
-    if(a==='reset') Object.assign(sph,home);
-    draw();
-  }));
+  CB3.bind();
+  /*/cb-cam3d*/
   resize();
 }
 
