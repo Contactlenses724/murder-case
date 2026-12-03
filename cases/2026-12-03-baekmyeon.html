@@ -448,6 +448,46 @@ html.m .cam-ctl .cam-views button{min-height:0;height:auto;padding:6px 4px;font-
 html.m .cam-ctl [data-cam=reset]{margin-left:0}
 html.m .cam-pad.in-ctl{grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px}
 html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
+<style id="cb-gloss-css">.cb-g{all:unset;display:inline;cursor:help;color:inherit;font:inherit;text-decoration:underline dotted rgba(201,164,106,.9);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:3px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cb-g:hover{background:rgba(201,164,106,.16)}
+.cb-g:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:1px}
+.cb-g[aria-expanded="true"]{background:rgba(201,164,106,.24);text-decoration-style:solid}
+.cb-gpop{position:absolute;z-index:900;width:max-content;max-width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:#221719;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.5);padding:12px 14px 10px;font:400 14.5px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.cb-gpop[hidden],.cb-gpanel[hidden]{display:none!important}
+.cb-gh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:2px}
+.cb-gh b{font-size:15.5px;color:#fff}
+.cb-gk{font-size:11.5px;font-weight:700;color:var(--brass,#c9a46a);border:1px solid #5a4636;border-radius:999px;padding:0 8px;line-height:1.75}
+.cb-ga{font-size:12.5px;color:var(--mute,#a89a94)}
+.cb-gpop p,.cb-gitem p{margin:4px 0 0}
+.cb-gm{border-top:1px dashed #4d3639;padding-top:6px;margin-top:8px!important}
+.cb-gm span{display:block;font-size:12px;font-weight:700;color:var(--brass,#c9a46a)}
+.cb-glock{font-size:13px;color:var(--mute,#a89a94)}
+.cb-glock::before{content:'🔒 '}
+.cb-gall{all:unset;display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--brass,#c9a46a);cursor:pointer}
+.cb-gall:hover,.cb-gall:focus-visible{text-decoration:underline}
+.cb-ghint{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gopen{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #5a4636;background:#271a1c;color:var(--ink,#efe6e0);font:700 13.5px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cb-gopen:hover{border-color:var(--brass,#c9a46a)}
+.cb-gopen:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gopen span{font-size:12px;color:var(--brass,#c9a46a)}
+.bar .cb-gbar{flex:none;margin:0 8px 0 4px}
+.kicker .cb-gkick{min-height:26px;padding:2px 11px;margin-left:8px;font-size:12.5px;vertical-align:middle}
+#msheet .row .cb-gopen{flex:1 1 100%;justify-content:center;min-height:46px;border-radius:10px;font-size:15px;font-weight:500}
+.cb-gpanel{position:fixed;inset:0;z-index:1000;background:rgba(6,4,5,.62);display:grid;place-items:center;padding:16px}
+.cb-gsheet{box-sizing:border-box;width:min(660px,100%);max-height:min(84vh,860px);overflow:auto;overscroll-behavior:contain;background:#1c1416;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:18px;padding:0 18px 18px;box-shadow:0 24px 70px rgba(0,0,0,.6);font:400 15px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.cb-ghead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1416;padding:14px 0 10px;border-bottom:1px solid #3a292c}
+.cb-ghead b{font-size:18px;color:#fff}
+.cb-gx{all:unset;box-sizing:border-box;min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #4d3639;background:#271a1c;font-size:14px;cursor:pointer}
+.cb-gx:hover{border-color:var(--brass,#c9a46a)}
+.cb-gx:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gnote{margin:10px 0 4px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gsheet h4{margin:16px 0 6px;font-size:13px;letter-spacing:.04em;color:var(--brass,#c9a46a)}
+.cb-glist{display:grid;gap:8px}
+.cb-gitem{border:1px solid #3a292c;border-radius:12px;padding:10px 12px;background:#221819}
+html.cb-glock-scroll{overflow:hidden}
+html.m .cb-gpanel{place-items:end stretch;padding:0}
+html.m .cb-gsheet{width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.cb-g{transition:none}}</style>
 <!--cb-lib-head--><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><!--/cb-lib-head-->
 </head>
 <body>
@@ -512,13 +552,13 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <text x="22" y="36" class="svgt" style="font-size:17px;fill:#10263a">물감골 백면화랑 · 살아 있는 초상화 백 점</text>
   <text x="1178" y="36" text-anchor="end" class="svgt mono" style="font-size:17px;fill:#10263a">봄 · 목요일 정오</text>
 </svg></div>
-  <div class="facts3"><div class="fact alert"><div class="t">복원실의 관장</div><div class="d">점심 휴관이 끝난 1시, 안락의자에 기댄 채 숨져 있었다</div></div><div class="fact"><div class="t">눈을 뜬 그림들</div><div class="d">홀·휴게실·관장실·복원실의 초상화가 그 한 시간을 보고 있었다</div></div><div class="fact"><div class="t">사고?</div><div class="d">순라청 1차 판단: 닫힌 연통, 화로 연기에 잠든 채 숨짐</div></div></div>
+  <div class="facts3"><div class="fact alert"><div class="t">복원실의 관장</div><div class="d">점심 휴관이 끝난 1시, 안락의자에 기댄 채 숨져 있었다</div></div><div class="fact"><div class="t">눈을 뜬 그림들</div><div class="d">홀·휴게실·관장실·복원실의 초상화가 그 한 시간을 보고 있었다</div></div><div class="fact"><div class="t">사고?</div><div class="d">순라청 1차 판단: 연통이 닫힌 방에서 화로 연기를 마시고 잠든 채 숨짐</div></div></div>
   <div class="cols" style="margin-top:30px">
-    <div><h2>사건 개요</h2><p>물감골 언덕 위의 <b>백면화랑</b>에는 쉰 해 전 백운 화백이 그린 초상화 백 점이 걸려 있다. 이 그림들은 살아 있다. 눈앞의 것을 보고, 기억하고, 묻는 말에 답한다. 화백이 세상을 떠난 뒤 화랑은 마지막 제자 <b>허명보</b> 관장이 서른 해 동안 지켜 왔다. 몇 해째 적자였지만, 사람들은 그가 그림을 팔 거라고는 생각하지 않았다.</p>
-<p>그러나 오늘 오후 2시, 관장은 백 점을 모두 흑칠 상회에 넘기는 계약서에 서명할 참이었다. 상회는 그림마다 영면 칠을 발라 영영 잠든 '조용한 그림'으로 만들 것이다. 아침부터 그림을 떼어 포장했고, 홀에는 마감 니스가 남은 '늙은 어부' 한 점만 걸려 있었다. 화랑에는 복원가 <b>도은서</b>, 부관장이자 관장의 아들 <b>허재경</b>, 관리인 <b>곽두만</b>이 있었고, 11시 반에는 조합 감정서를 쓸 감정인 <b>마현주</b>가 왔다.</p>
-<p>화랑은 날마다 12시부터 1시까지 점심 휴관이다. 관장은 늘 복원실에서 스승의 자화상과 점심을 먹고, 자화상에 천을 덮은 뒤 잠깐 낮잠을 잤다. 그날도 12시 정각에 바구니를 들고 복원실에 들어갔다. 천창으로 든 해 동그라미가 홀 바닥의 놋쇠 눈금을 따라 천천히 옮겨 가는, 구름 한 점 없는 한낮이었다.</p>
-<p>1시, 복원가 은서가 관장을 깨우러 복원실에 들어갔다. 관장은 안락의자에 기댄 채 숨져 있었다. 방에는 아교 화로의 연기가 자욱했고, 연통 마개는 닫혀 있었다.</p>
-<p>순라청은 화로 연기에 잠든 채 숨진 사고로 본다. 그러나 그 한 시간 동안 화랑에는 눈을 뜨고 있던 그림들이 있었고, 그림들의 증언은 어딘가 서로 맞지 않는다. 그리고 화랑 안의 네 사람에게는 모두, 관장이 2시의 계약서에 서명하지 않기를 바랄 이유가 있었다. 당신은 그 점심 한 시간을 다시 맞춰 보는 순라청 수사관이다.</p></div>
+    <div><h2>사건 개요</h2><p>물감골 언덕 위의 <b>백면화랑</b>에는 백운 화백이 50년 전에 그린 초상화 백 점이 걸려 있다. 이 그림들은 살아 있다. 눈앞의 것을 보고, 기억하고, 묻는 말에 대답한다. 화백이 세상을 떠난 뒤로는 마지막 제자인 <b>허명보</b> 관장이 30년 동안 화랑을 지켜 왔다. 화랑은 몇 년째 적자였지만, 그가 그림을 팔 거라고 생각한 사람은 아무도 없었다.</p>
+<p>그런데 관장은 오늘 오후 2시에 그림 백 점을 모두 흑칠 상회에 넘기는 계약서에 서명하기로 되어 있었다. 상회는 그림마다 영면 칠을 발라, 다시는 깨어나지 않는 '조용한 그림'으로 바꿔 팔 생각이었다. 그래서 아침부터 그림을 떼어 포장했고, 홀에는 마지막 손질인 마감 니스 칠을 앞둔 '늙은 어부' 한 점만 남아 있었다. 그날 화랑에는 복원가 <b>도은서</b>, 관장의 아들이자 부관장인 <b>허재경</b>, 관리인 <b>곽두만</b>이 있었다. 11시 반에는 그림을 사고팔 때 꼭 있어야 하는 조합 감정서를 쓰려고 감정인 <b>마현주</b>가 찾아왔다.</p>
+<p>화랑은 날마다 12시부터 1시까지 점심 휴관이다. 관장은 늘 복원실에서 스승의 자화상을 마주하고 점심을 먹은 뒤, 자화상에 천을 덮고 잠깐 낮잠을 잤다. 그날도 12시 정각에 점심 바구니를 들고 복원실에 들어갔다. 구름 한 점 없는 한낮이었다. 천창으로 들어온 해 동그라미가 홀 바닥의 놋쇠 눈금 위를 천천히 지나가고 있었다.</p>
+<p>1시가 되자 복원가 은서가 관장을 깨우러 복원실에 들어갔다. 관장은 안락의자에 기댄 채 숨져 있었다. 방에는 아교를 데우던 화로의 연기가 자욱했고, 연통 마개는 닫혀 있었다.</p>
+<p>순라청은 관장이 낮잠을 자다 화로 연기에 숨진 사고로 보고 있다. 하지만 그 한 시간 동안 화랑에는 눈을 뜨고 있던 그림들이 있었고, 그 그림들의 증언은 어딘가 서로 어긋난다. 게다가 화랑 안의 네 사람 모두에게, 관장이 2시에 계약서에 서명하지 않기를 바랄 이유가 있었다. 당신은 순라청 수사관이다. 그 점심 한 시간 동안 무슨 일이 있었는지 다시 맞춰 보아야 한다.</p></div>
     <div class="panel"><h3>밝혀낼 것</h3><ol class="rules" style="color:var(--ink)"><li><b>범인</b>은 누구인가 — 실제로 관장의 숨을 끊은 사람</li><li>관장의 숨을 끊은 것은 <b>무엇이고, 언제</b>였나</li><li>범인은 <b>어떻게</b> 그림들에게 들키지 않았나</li><li>나머지 세 사람은 그날 낮 <b>각각 무엇을</b> 했나 · 범인을 가리키는 <b>결정적 근거</b></li></ol><p class="note" style="margin-top:12px">네 사람 모두 무언가를 했습니다. 마지막에 숨을 끊은 사람이 범인입니다.</p>
       <div class="startbtn"><a class="btnlink" href="#scene" data-start>수사 시작 →</a></div></div>
   </div>
@@ -550,7 +590,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 
 <section class="view wrap" id="scene" data-view="scene" hidden>
   <h2>현장</h2>
-  <p class="note">순라청 감식 때(1시 20분 무렵)의 백면화랑입니다. 지붕을 걷어 냈고, 남쪽 벽은 반투명하게 그렸습니다. 바닥에 옅게 칠한 부채꼴은 그림 네 점이 보는 곳입니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
+  <p class="note">순라청이 감식하던 1시 20분 무렵의 백면화랑입니다. 안이 보이도록 지붕을 걷어 냈고, 남쪽 벽은 반투명하게 그렸습니다. 바닥에 옅게 칠한 부채꼴은 증언할 수 있는 그림 네 점이 보는 범위입니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
   <div class="scene-wrap">
     <div>
       <div class="fig3d" id="fig3d"><div class="fallback" id="fallback3d">3D 현장을 불러오는 중…</div></div>
@@ -621,7 +661,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
     <text x="620" y="458" text-anchor="end" class="mute">칠한 곳 = 그 그림이 보는 곳 · 한 칸 1m</text>
   </g>
 </svg></div>
-    <div><ul class="legend" id="legend"></ul><p class="note" style="margin-top:14px">홀의 그림은 늙은 어부 한 점뿐이고, 나머지는 아침에 포장했습니다. 복원실은 홀 쪽 문과 수장고 쪽 짐 문(잠김)으로만 드나듭니다.</p></div>
+    <div><ul class="legend" id="legend"></ul><p class="note" style="margin-top:14px">홀에 남은 그림은 늙은 어부 한 점뿐이고, 나머지는 아침에 모두 포장했습니다. 복원실에는 홀 쪽 문과 수장고 쪽 짐 문(잠김), 두 문만 있습니다.</p></div>
   </div>
 </section>
 
@@ -675,7 +715,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
       <text x="30" y="210">5분에 한 눈금씩 옮겨 간다. 그날은 구름 한 점 없이 맑았다 (물감골 날씨 기록).</text>
     </g>
   </svg>
-  <div class="body"><h3>해 눈금 (중앙홀 바닥)</h3><ul><li>홀에 걸린 그림은 시계 대신 이 동그라미로 때를 말한다. 11시 전과 3시 뒤에는 동그라미가 눈금 밖에 있다.</li></ul></div>
+  <div class="body"><h3>해 눈금 (중앙홀 바닥)</h3><ul><li>홀에 걸린 그림은 시계 대신, 해 동그라미가 놓인 눈금으로 시각을 말한다. 11시 전과 3시 뒤에는 동그라미가 눈금 밖으로 벗어난다.</li></ul></div>
 </article><article class="ev">
   <svg viewBox="0 0 700 250" role="img" aria-label="흑칠 상회 매매 계약서 초안">
     <rect width="700" height="250" fill="#1a1416"/><rect x="40" y="16" width="620" height="218" fill="#f4f1ea"/>
@@ -696,27 +736,27 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <h2>인물</h2>
   <p class="note">용의자는 넷입니다. 아래는 각자의 자기소개와 1차 조사 때 한 말입니다. 심문에서는 이 사람들에게 직접 질문하게 됩니다.</p>
   <div class="people">
-<article class="person victim"><div class="av">허</div><div><h3>허명보 · 피해자</h3><div class="meta">64세 · 백면화랑 관장 · 백운 화백의 마지막 제자</div><p>30년 전 스승 백운 화백이 세상을 떠난 뒤 백면화랑을 물려받아, 살아 있는 초상화 백 점을 지켜 왔다. 점심은 날마다 복원실에서 스승의 자화상과 함께 먹었고, 먹고 나면 "스승님 앞에서는 잠이 안 온다"며 자화상에 천을 덮고 20~30분 낮잠을 잤다. 화랑 사람이면 모두 아는 버릇이다.</p><p>화랑은 몇 해째 적자였다. 그는 오늘 오후 2시, 백 점을 모두 흑칠 상회에 팔기로 했다. 상회는 그림마다 영면 칠을 발라 움직이지 않는 "조용한 그림"으로 바꿔 바다 건너에 팔 생각이다. 계약 전 1시 30분에는 복원실의 큰 액자를 도르래로 내려 상회 사람들에게 보여 줄 예정이었다.</p></div></article>
+<article class="person victim"><div class="av">허</div><div><h3>허명보 · 피해자</h3><div class="meta">64세 · 백면화랑 관장 · 백운 화백의 마지막 제자</div><p>30년 전 스승 백운 화백이 세상을 떠난 뒤 백면화랑을 물려받아, 살아 있는 초상화 백 점을 지켜 왔다. 점심은 날마다 복원실에서 스승의 자화상과 함께 먹었고, 먹고 나면 "스승님 앞에서는 잠이 안 온다"며 자화상에 천을 덮고 20~30분 낮잠을 잤다. 화랑 사람이면 모두 아는 버릇이다.</p><p>화랑은 몇 년째 적자였다. 결국 그는 오늘 오후 2시에 그림 백 점을 모두 흑칠 상회에 팔기로 했다. 상회는 그림마다 영면 칠을 발라 움직이지 않는 "조용한 그림"으로 바꾼 뒤 바다 건너에 팔 생각이다. 계약 전인 1시 30분에는 도르래에 매달린 복원실의 큰 액자를 내려 상회 사람들에게 보여 줄 예정이었다.</p></div></article>
 <article class="person"><div class="av">은</div><div><h3>도은서 · 복원가</h3><div class="meta">38세 · 흰 작업복 · 15년째 그림을 돌봄 · 관장의 점심을 챙김</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">도은서예요. 백면화랑 복원가로 15년째 일하고 있어요. 저는 이 화랑의 그림들을 &quot;그분들&quot;이라고 불러요. 아…</span><span class="tg" aria-hidden="true"></span></summary><p>도은서예요. 백면화랑 복원가로 15년째 일하고 있어요. 저는 이 화랑의 그림들을 "그분들"이라고 불러요. 아침마다 인사를 드리고, 갈라진 물감을 메우고, 손볼 때는 고정 니스를 발라 잠깐 주무시게 하죠. 관장님 점심도 10년째 제가 챙겼어요. 보리차 한 보온병에 달걀 샌드위치 한 쪽. 오늘이 그분들이 깨어 있는 마지막 날이라는 게, 아직도 실감이 안 나요.</p></details>
-<p class="note"><b>동기</b> — 매각되면 백 점의 그림은 영면 칠로 영영 잠든다. 은서는 그림들을 사람처럼 돌봐 왔고, 매각을 말리는 그녀에게 관장은 "그림은 그림일 뿐"이라고 했다.</p>
+<p class="note"><b>동기</b> — 그림이 팔리면 백 점 모두 영면 칠을 맞고 영영 잠든다. 은서는 그림들을 사람처럼 돌봐 왔다. 매각을 말리는 그녀에게 관장은 "그림은 그림일 뿐"이라고 잘라 말했다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"1시에 관장님을 깨우러 들어갔다가… 방에 연기가 자욱했어요. 연통 마개부터 열고, 문을 잠그고 알렸어요."</blockquote></div></article>
 <article class="person"><div class="av">재</div><div><h3>허재경 · 부관장</h3><div class="meta">34세 · 관장의 아들 · 회색 양복에 가죽 장갑</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">허재경입니다. 백면화랑 부관장이고, 관장의 아들입니다. 그림이 말을 한다고들 신기해하시는데, 저한텐 어릴 때…</span><span class="tg" aria-hidden="true"></span></summary><p>허재경입니다. 백면화랑 부관장이고, 관장의 아들입니다. 그림이 말을 한다고들 신기해하시는데, 저한텐 어릴 때부터 저를 지켜보는 눈 백 쌍이었습니다. 화랑 살림은 제가 다 맡아 왔습니다. 적자를 메우고, 조합 세금을 내고, 상회와 값을 맞춘 것도 저고요. 아버지는 그걸 고맙다고 하신 적이 한 번도 없습니다. 매각이 끝나면 저도 이 언덕을 떠날 생각이었습니다.</p></details>
-<p class="note"><b>동기</b> — 관장은 아들이 화랑 돈을 빼돌린 것을 알아냈다. 계약이 끝나면 화가조합에 넘기고 상속에서도 빼겠다고 했다.</p>
+<p class="note"><b>동기</b> — 관장은 아들이 화랑 돈을 빼돌린 것을 알아냈다. 계약이 끝나면 아들을 화가조합에 고발하고, 상속에서도 빼겠다고 했다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"점심때 아버지 방엔 아무도 못 들어갑니다. 저는 12시 반쯤부터 관장실에 있었습니다."</blockquote></div></article>
 <article class="person"><div class="av">두</div><div><h3>곽두만 · 관리인</h3><div class="meta">66세 · 남색 제복 · 화랑 열쇠 꾸러미를 맡음</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">곽두만이오. 이 화랑 관리인으로 40년을 살았소. 문 열고 닫고, 바닥 닦고, 액자에 못 박는 일까지 다 내…</span><span class="tg" aria-hidden="true"></span></summary><p>곽두만이오. 이 화랑 관리인으로 40년을 살았소. 문 열고 닫고, 바닥 닦고, 액자에 못 박는 일까지 다 내 손을 거쳤지. 홀에 걸린 늙은 어부가 우리 아버지요. 백운 선생이 50년 전에 그려 주셨소. 그림은 소리를 못 들으니, 나는 아침마다 손바닥에 글씨를 써서 아버지께 날씨를 알려 드리오. 오늘 아침엔 맑음이라고 썼소.</p></details>
-<p class="note"><b>동기</b> — 홀의 늙은 어부는 그의 아버지를 그린 그림이다. 매각되면 아버지도 영면 칠로 잠든다. 그림만은 팔지 말라고 빌었지만 관장은 오늘 아침에도 거절했다.</p>
+<p class="note"><b>동기</b> — 홀의 늙은 어부는 그의 아버지를 그린 초상화다. 그림이 팔리면 아버지도 영면 칠을 맞고 영영 잠든다. 그 그림만은 팔지 말라고 빌었지만, 관장은 오늘 아침에도 거절했다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"12시에 정문을 잠그고 휴게실에서 점심을 먹었소. 12시 35분부터는 정문에서 짐을 받았고."</blockquote></div></article>
 <article class="person"><div class="av">현</div><div><h3>마현주 · 감정인</h3><div class="meta">45세 · 화상조합 감정인 · 손에 늘 장미 향유를 바른다</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">마현주예요. 화상조합 감정인이에요. 살아 있는 그림을 사고팔 때는 조합 감정서가 있어야 하죠. 그래서 오늘 …</span><span class="tg" aria-hidden="true"></span></summary><p>마현주예요. 화상조합 감정인이에요. 살아 있는 그림을 사고팔 때는 조합 감정서가 있어야 하죠. 그래서 오늘 왔어요. 12년 전, 이 화랑에서 나온 위작 한 점 때문에 저는 자격을 잃었어요. 그 그림을 누가 그렸는지는… 이제 와서 따질 생각 없어요. 올봄에 자격을 되찾았고, 오늘은 일을 하러 왔을 뿐이에요. 감정인은 감정을 섞지 않으니까요.</p></details>
-<p class="note"><b>동기</b> — 12년 전 관장은 위작 사건의 책임을 현주에게 돌렸고, 현주는 자격과 가게를 잃었다. 관장은 이번에도 "그때 일을 다시 꺼낼 수 있다"며 감정서를 좋게 써 달라고 했다.</p>
+<p class="note"><b>동기</b> — 12년 전 관장은 위작 사건의 책임을 현주에게 돌렸고, 현주는 자격과 가게를 잃었다. 관장은 이번에도 "그때 일을 다시 꺼낼 수도 있다"며 감정서를 좋게 써 달라고 압박했다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"저는 휴게실에서 도록을 읽고 있었어요. 푸른 모자의 부인께 물어보세요. 한 번도 일어나지 않았어요."</blockquote></div></article></div>
   <div class="panel others"><h3>그 밖의 사람과 그림</h3><ul class="rules">
 <li><b>모갑수</b>: 운송조합 짐꾼. 12:35~12:55 정문에서 포장 상자를 들였다.</li>
 <li><b>흑칠 상회 사람들</b>: 2시 계약에 맞춰 올 예정이었다. 그날 점심에는 화랑에 없었다.</li>
-<li><b>증언할 수 있는 그림</b>: 백운 자화상(복원실 이젤), 늙은 어부(홀), 푸른 모자의 부인(휴게실), 쌍둥이 소녀(관장실). 나머지 아흔여섯 점(복원실의 큰 액자 포함)은 아침에 포장되어 아무것도 보지 못했다.</li></ul></div>
+<li><b>증언할 수 있는 그림</b>: 백운 자화상(복원실 이젤), 늙은 어부(홀), 푸른 모자의 부인(휴게실), 쌍둥이 소녀(관장실). 나머지 96점(복원실의 큰 액자 포함)은 아침에 포장되어 아무것도 보지 못했다.</li></ul></div>
 </section>
 
 <section class="view wrap" id="timeline" data-view="timeline" hidden>
@@ -727,7 +767,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <li><b>11:00</b> — 은서, 복원실에서 백운 자화상 액자에 금박 작업 시작.</li>
   <li><b>11:30</b> — 감정인 마현주 도착. 두만이 휴게실로 안내.</li>
   <li><b>12:00</b> — 점심 휴관. 정문 잠금. 관장이 점심 바구니를 들고 복원실로.</li>
-  <li><b>12:30</b> — 일정대로 은서가 홀의 늙은 어부에게 마감 니스.</li>
+  <li><b>12:30</b> — 은서가 일정대로 홀의 늙은 어부에게 마감 니스를 바름.</li>
   <li><b>12:35~12:55</b> — 정문에서 운송조합 짐 받기.</li>
   <li><b>13:00</b> — 은서가 복원실에서 관장을 발견. 문을 잠그고 알림.</li>
   <li><b>13:10</b> — 순라청 도착.</li>
@@ -784,8 +824,8 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 <dl class="facts">
   <dt>복원실 문(홀 쪽)</dt><dd>자물쇠가 있지만 점심때는 잠그지 않는다. 발견 뒤 은서가 잠갔고, 순라청이 올 때까지 아무도 들어가지 않았다(늙은 어부 확인).</dd>
   <dt>짐 문(수장고 쪽)</dt><dd>잠겨 있었다. 열쇠는 은서·두만이 하나씩, 관장의 열쇠 꾸러미(외투 주머니)에 하나.</dd>
-  <dt>화로</dt><dd>아교를 데우는 숯 화로. 연통 마개와 북쪽 천창 환기창이 모두 닫혀 있었다. 은서가 발견하고 마개를 열었다.</dd>
-  <dt>바닥</dt><dd>11시부터 금박 작업으로 떨어진 금박 부스러기가 이젤과 안락의자 둘레에 흩어져 있다. 발자국이 어지럽다.</dd>
+  <dt>화로</dt><dd>아교를 데우는 숯 화로. 연통 마개와 북쪽 천창 환기창이 모두 닫혀 있었다. 은서가 관장을 발견하고 나서 마개를 열었다.</dd>
+  <dt>바닥</dt><dd>11시부터 한 금박 작업 때문에 금박 부스러기가 이젤과 안락의자 둘레에 흩어져 있다. 발자국이 어지럽다.</dd>
 </dl></section><section class="fsec opened" id="f-med"><h3><span class="tag">검시</span>1차 검시</h3><figure class="ill big"><svg viewBox="0 0 640 300" role="img" aria-label="검시 도식. 얼굴의 작은 출혈점, 입술 안쪽의 눌린 자국, 코 안의 초록 보풀">
   <rect width="640" height="300" rx="10" class="ill-bg"/>
   <g fill="none" stroke="#f2e9e4" stroke-width="2.5"><ellipse cx="150" cy="110" rx="56" ry="70"/><path d="M110 170 Q150 200 190 170 M60 290 Q70 214 150 204 Q230 214 240 290"/></g>
@@ -822,7 +862,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <dt>푸른 모자의 부인</dt><dd>휴게실 동쪽 벽. 서쪽을 본다: 탁자, 홀 쪽 문, 서쪽 벽의 시계, 관장실로 가는 안문. 칸막이 안 탕비실은 보이지 않는다.</dd>
   <dt>쌍둥이 소녀</dt><dd>관장실 북쪽 벽. 남쪽을 본다: 금고, 남쪽 벽의 시계, 휴게실 쪽 안문, 홀 쪽 문으로 들어오는 사람.</dd>
   <dt>그 밖의 그림</dt><dd>홀의 나머지 그림, 수장고의 그림, 복원실의 큰 액자 '백 번째 얼굴'은 모두 아침에 천으로 포장되어 아무것도 보지 못했다.</dd>
-</dl></section><section class="fsec opened" id="f-int"><h3><span class="tag">탐문</span>그림과 짐꾼의 증언</h3><p class="note">그림은 소리를 듣지 못합니다. 아래는 순라청이 글씨판으로 묻고, 그림이 입 모양과 글씨판으로 답한 것을 옮긴 것입니다.</p>
+</dl></section><section class="fsec opened" id="f-int"><h3><span class="tag">탐문</span>그림과 짐꾼의 증언</h3><p class="note">그림은 소리를 듣지 못합니다. 그래서 순라청은 글씨판에 질문을 써서 보여 주었고, 그림은 입 모양과 글씨판으로 대답했습니다. 아래는 그 대답을 옮긴 것입니다.</p>
 <h4>백운 자화상 (복원실 이젤) — 때는 모르고, 차례만</h4>
 <blockquote class="say"><p>"은서가 내 액자에 금박을 붙이다가 나갔다. 곧 두만이 사다리와 톱을 들고 들어와, 큰 액자를 매단 도르래 밧줄 쪽으로 올라가 한참 무언가를 하다 나갔다."</p>
 <p>"그다음 명보가 바구니를 들고 들어와 안락의자에 앉았다. 초록 쿠션을 등 뒤에 받치고, 샌드위치를 반쯤 먹고, 보온병 차를 석 잔 마셨다. 화로 연기는 연통으로 곧게 올라가고 있었다. 명보는 눈을 비비더니, 늘 그렇듯 내게 천을 덮었다."</p>
@@ -1061,7 +1101,7 @@ const BLOBS = [{"n":"jiTL0jzXJRuPN1vB","t":"f1ade579a8500925","c":"p9TEJUd0VLuWJ
 const KEYS = {"s2":"XXRX97U59JQ2","s3":"L96JLZ3UTE3Z","sol":"DMSZUNEXYE8D","h1":"3KAXUWXEBJPE","h2":"ELJGTGBP837K","h3":"BTS5KE4CYA8J"};
 const NS = "solo.20261203.";
 const store = CB.mkStore(NS);
-const SPOTS = {"m1":{"n":1,"t":"안락의자","d":"관장이 기대앉은 채 숨져 있던 자리. 의자는 이젤 쪽(동쪽)을 보고 있다."},"m2":{"n":2,"t":"초록 벨벳 쿠션","d":"안락의자 발치 바닥에 떨어져 있었다. 평소에는 관장의 등 뒤에 있던 것."},"m3":{"n":3,"t":"아교 화로와 연통","d":"아교를 데우는 숯 화로. 연통 마개는 발견 때 닫혀 있었고, 은서가 열었다."},"m4":{"n":4,"t":"이젤의 백운 자화상","d":"스승의 자화상. 관장이 낮잠 전에 덮은 천은 은서가 발견 때 벗겼다."},"m5":{"n":5,"t":"큰 액자 '백 번째 얼굴'","d":"천에 싸인 채 서쪽 벽 앞에 도르래 밧줄로 매달려 있다(그림은 아무것도 보지 못한다). 1시 30분에 내릴 예정이었다."},"m6":{"n":6,"t":"짐 문 (수장고 쪽)","d":"잠겨 있다. 열쇠는 은서와 두만이 하나씩, 관장의 열쇠 꾸러미에 하나."},"m7":{"n":7,"t":"늙은 어부 (홀 동쪽 벽)","d":"홀에 남은 단 한 점. 복원실 문과 해 눈금이 정면으로 보인다. 얼굴에 오늘 바른 마감 니스."},"m8":{"n":8,"t":"해 눈금","d":"바닥의 놋쇠 띠. 천창의 해 동그라미가 5분에 한 눈금씩 지나간다. 지금은 1시 20분 눈금 위."},"m9":{"n":9,"t":"푸른 모자의 부인 (휴게실)","d":"휴게실 탁자와 홀 쪽 문, 서쪽 벽의 시계가 보인다. 칸막이 안 탕비실은 보이지 않는다."},"m10":{"n":10,"t":"쌍둥이 소녀와 금고 (관장실)","d":"북쪽 벽의 그림. 남쪽 벽의 금고와 시계, 휴게실 쪽 안문이 보인다."},"tbl":{"t":"점심 탁자","d":"바구니, 먹다 만 샌드위치 반 쪽, 보온병, 찻잔 하나."},"tang":{"t":"탕비실","d":"칸막이 안쪽. 화덕 위에 고정 니스 단지."},"lobby":{"t":"로비와 정문","d":"점심 휴관 동안 정문은 잠겨 있었다. 홀과는 커튼으로 나뉜다. 들여온 상자 열두 개."},"store":{"t":"수장고","d":"아침에 포장한 그림 아흔다섯 점. 모두 천에 싸여 아무것도 보지 못한다."}};
+const SPOTS = {"m1":{"n":1,"t":"안락의자","d":"관장이 기대앉은 채 숨져 있던 자리. 의자는 이젤 쪽(동쪽)을 보고 있다."},"m2":{"n":2,"t":"초록 벨벳 쿠션","d":"안락의자 발치 바닥에 떨어져 있었다. 평소에는 관장이 등 뒤에 받치던 쿠션이다."},"m3":{"n":3,"t":"아교 화로와 연통","d":"아교를 데우는 숯 화로. 연통 마개는 관장이 발견됐을 때 닫혀 있었고, 은서가 열었다."},"m4":{"n":4,"t":"이젤의 백운 자화상","d":"관장의 스승인 백운 화백의 자화상. 관장이 낮잠 전에 덮은 천은 은서가 관장을 발견했을 때 벗겼다."},"m5":{"n":5,"t":"큰 액자 '백 번째 얼굴'","d":"천에 싸인 채 서쪽 벽 앞에 도르래 밧줄로 매달려 있다(그림은 아무것도 보지 못한다). 1시 30분에 내릴 예정이었다."},"m6":{"n":6,"t":"짐 문 (수장고 쪽)","d":"잠겨 있다. 열쇠는 은서와 두만이 하나씩, 관장의 열쇠 꾸러미에 하나."},"m7":{"n":7,"t":"늙은 어부 (홀 동쪽 벽)","d":"홀에 남은 단 한 점의 그림. 복원실 문과 해 눈금이 정면으로 보인다. 얼굴에는 오늘 바른 마감 니스가 있다."},"m8":{"n":8,"t":"해 눈금","d":"바닥에 박힌 놋쇠 띠. 천창으로 들어온 해 동그라미가 5분에 한 눈금씩 지나간다. 지금은 1시 20분 눈금 위에 있다."},"m9":{"n":9,"t":"푸른 모자의 부인 (휴게실)","d":"휴게실 탁자와 홀 쪽 문, 서쪽 벽의 시계가 보인다. 칸막이 안 탕비실은 보이지 않는다."},"m10":{"n":10,"t":"쌍둥이 소녀와 금고 (관장실)","d":"북쪽 벽의 그림. 남쪽 벽의 금고와 시계, 휴게실 쪽 안문이 보인다."},"tbl":{"t":"점심 탁자","d":"바구니, 먹다 만 샌드위치 반 쪽, 보온병, 찻잔 하나."},"tang":{"t":"탕비실","d":"휴게실 칸막이 안쪽의 작은 부엌. 화덕 위에 고정 니스 단지가 있다."},"lobby":{"t":"로비와 정문","d":"점심 휴관 동안 정문은 잠겨 있었다. 홀과는 커튼으로 나뉜다. 들여온 상자 열두 개."},"store":{"t":"수장고","d":"아침에 포장한 그림 95점. 모두 천에 싸여 있어 아무것도 보지 못한다."}};
 const CAM = {"target":[14.5,0.4,-9.5],"home":{"r":40,"th":-0.42,"ph":0.78},"rmin":5,"rmax":62,"topR":36,"bg":11130092,"fov":45,"marker":0.5};
 const CFG = {"budget":{"total":10,"per":3},"nSus":4,"hints":3,"hintPenalty":1,"answer":[{"id":"culprit","label":"Q1 범인은 누구인가","help":"실제로 관장의 숨을 끊은 사람.","type":"one","pts":3,"options":["곽두만","도은서","마현주","허재경","짐꾼 모갑수","범인은 없다 (화로 연기 사고)"]},{"id":"how","label":"Q2 관장의 숨을 끊은 것은 무엇인가","type":"one","pts":2,"options":["닫힌 연통으로 찬 화로 연기","보온병 차에 탄 독주홍","밧줄이 끊겨 떨어진 큰 액자","얼굴에 바른 고정 니스","안락의자의 초록 쿠션"]},{"id":"when","label":"Q3 언제였나","type":"one","pts":2,"options":["12:10 무렵, 관장이 자화상에 천을 덮기 전","12:20 무렵, 재경이 복원실 안에 있던 때","12:40 무렵, 짐꾼이 정문에서 상자를 들이던 때","13:00 무렵, 은서가 복원실 문을 연 때"]},{"id":"route","label":"Q4 범인은 어떻게 그림들에게 들키지 않고 드나들었나","type":"one","pts":2,"options":["수장고 쪽 짐 문을 열쇠로 열고 드나들었다","아무 그림도 보지 못하던 30분 사이에 홀을 건넜다","재경을 따라 들어가 큰 액자 뒤에 숨어 있었다","발견 소동 때 사람들 틈에 섞여 들어갔다","북쪽 천창을 열고 밧줄로 내려왔다"]},{"id":"others","label":"Q5 나머지 세 사람이 그날 낮 한 일","help":"사람마다 하나씩 고르세요.","type":"each","ptsEach":1,"rows":["곽두만","도은서","허재경"],"options":["보온병 차에 독주홍을 탔다","화로 연통 마개를 닫고 나왔다","도르래 밧줄을 톱으로 잘라 두었다","수장고 짐 문을 몰래 열어 두었다","아무것도 하지 않았다"]},{"id":"proof","label":"Q6 범인을 가리키는 결정적 근거","help":"셋까지 고르세요. 맞는 것 하나에 1점, 틀린 것 하나에 −1점.","type":"many","max":3,"pts":3,"options":["늙은 어부는 12:30부터 1시까지 복원실 문을 드나든 사람이 없었다고 했다","푸른 모자의 부인은 12:30 붓질을 받은 뒤, 두만이 나가는 것을 보지 못했다","은서의 앞치마에서 독주홍 봉지와 뜯어 본 해고 통지가 나왔다","12:40 재경이 물을 뜨러 갔을 때 휴게실 탁자 자리는 비어 있었다","복원실 짐 문의 열쇠는 은서와 두만 두 사람만 가지고 있었다","쿠션 뒷면의 장미 향유 손자국과 구두 밑창의 오늘 금박 부스러기","연통 마개 손잡이의 검댕 자국이 재경의 가죽 장갑과 맞는다"]}],"maxScore":15};
 const VIEWS = [['case','사건'],['how','진행'],['scene','현장'],['people','인물'],['timeline',"그날 점심"],['evidence','증거물'],['files','수사 기록'],['talk','심문'],['lab','감식 결과'],['hints','힌트'],['answer','해답']];
@@ -1848,6 +1888,7 @@ renderAll();
 show(location.hash.slice(1) || store.get('view','case'));
 }
 </script>
+<script type="application/json" id="cb-gloss-data">{"v":1,"ns":"solo.20261203.","terms":[{"t":"물감골","d":"백면화랑이 있는 언덕 동네. 이 사건을 위해 지어낸 곳이다.","k":"장소"},{"t":"백면화랑","d":"물감골 언덕 위의 화랑(그림을 걸어 보여 주고 파는 곳). 백운 화백이 그린 살아 있는 초상화 백 점이 있고, 화백의 제자 허명보가 30년 동안 지켜 왔다. 중앙홀·휴게실·관장실·복원실·수장고로 이뤄져 있다.","k":"장소"},{"t":"수장고","d":"그림을 보관하는 창고. 이 화랑에서는 아침에 포장한 그림 95점이 들어 있었다.","k":"낱말"},{"t":"탕비실","d":"차나 간단한 먹을거리를 준비하는 작은 부엌. 휴게실 칸막이 안쪽에 있다.","k":"낱말"},{"t":"천창","d":"지붕에 낸 창. 홀의 천창으로 들어온 햇빛이 바닥에 동그라미를 만들고, 복원실 북쪽 천창에는 열고 닫는 환기창이 달려 있다.","k":"낱말"},{"t":"백운 화백","d":"50년 전에 백면화랑의 초상화 백 점을 그린 화가이자 허명보 관장의 스승. 30년 전에 세상을 떠났다.","a":["백운 선생"],"k":"사람"},{"t":"순라청","d":"이 세계에서 사건을 맡아 수사하는 관청. 우리로 치면 경찰서다. 당신은 순라청 수사관이다.","k":"단체"},{"t":"흑칠 상회","d":"그림을 사들이는 상회(장사하는 가게). 사들인 그림에 영면 칠을 발라 '조용한 그림'으로 바꾼 뒤 바다 건너에 판다. 오늘 오후 2시에 관장과 계약하기로 했다.","k":"단체"},{"t":"화상조합","d":"그림을 사고파는 상인(화상)들의 조합. 살아 있는 그림을 사고팔려면 이 조합의 감정서가 있어야 한다. 마현주는 이 조합의 감정인이다.","k":"단체"},{"t":"화가조합","d":"화가들의 조합. 살아 있는 그림마다 무엇을 볼 수 있는지 적어 둔 등록부를 갖고 있다.","k":"단체"},{"t":"조합 감정서","d":"화상조합 감정인이 그림의 상태와 값을 확인하고 써 주는 문서. 살아 있는 그림을 사고팔 때 꼭 있어야 한다.","a":["감정서"],"k":"물건"},{"t":"살아 있는 초상화","d":"백운 화백이 그린 백면화랑의 초상화들. 그림틀 앞쪽만 볼 수 있고, 소리는 못 듣고 냄새도 못 맡는다. 거짓말은 못 하지만, 말하고 싶지 않은 것은 말하지 않을 수 있다. (진행 화면의 '이 사건의 세계' 참고)","a":["살아 있는 그림"],"k":"설정"},{"t":"영면 칠","d":"흑칠 상회가 쓰는 칠. 살아 있는 그림에 바르면 그림이 영영 잠들어, 다시는 보지도 말하지도 않는다(계약서 초안).","k":"물건"},{"t":"조용한 그림","d":"영면 칠을 발라 영영 잠든 그림을 이르는 말. 더는 움직이지도 말하지도 않는다.","k":"설정"},{"t":"고정 니스","d":"복원할 때 그림이 움직이지 않도록 앞면에 바르는 니스. 바르면 그림이 꼭 30분 동안 잠든다. 잠든 그림은 눈을 뜬 채 멈춰 있어 겉으로는 알 수 없고, 깨어나서도 잠들었던 줄 모른다(이 사건의 세계 4번).","k":"물건","x":"==gHWqb3Suq3CGPgP3uwTAbldr7ia7apD21THj73IGa3WYbrerp2GOd5CPBiv2ttEutE2KPg/3uwbqZ2R44lbr4vCy09uL8l76dvEiNhuO8TcbMmJc5uZXosfDhjLSI7I/pkbudFRYapcbLmEyFXTJLucDAAW4BlgW8TMT+nvOJ3SU7qePKhF/E+ljprDqtEhGq3wWpwHfOhTpYucrrudLRpSK8zfX4U26K3nyb3mm63Os85De/lYXascbhp6mtkMD46rP8uXmdEO+K3n64g8/dm"},{"t":"마감 니스","d":"그림 손질을 끝낼 때 앞면에 마지막으로 바르는 니스. 홀의 늙은 어부는 오늘 12시 30분에 은서가 바르기로 일정이 잡혀 있었다.","k":"물건","x":"BddpYjLpc3ImbLhrID42AX8E0+a36y62ey6gM9M4FvqsZ3apZDhtzOI1DjpDXur3h2q3FGYxPht8fKYscrohcLBHGi7gIzPmO2K3Sk7oenavF/E6ZjpHAAxnNytEAa7wvrNh3jJ2AEQEqmL3A8xT4XOmuW42Geq2SA7rCbv5EOls3ytqv2tiHitDBhM5YKpvcLRoh6NoCS85LT4UaWK3uyb3Sw4lFvs5DufpYDhr1qton6trID4x4X8EUib3+m72Ss7zA+MwEPBpjqtF+uq3eK+hPNeufX6vaL6qdLhikD46KXspz+dEii72uq6gsL/n"},{"t":"해 눈금","d":"중앙홀 바닥에 박힌 놋쇠 띠. 천창으로 들어온 햇빛 동그라미(해 동그라미)가 11시부터 3시까지 5분에 한 칸씩 지나간다. 시계가 보이지 않는 홀의 그림은 이 동그라미가 놓인 칸으로 시각을 안다.","a":["놋쇠 눈금","해 동그라미"],"k":"물건"},{"t":"아교","d":"짐승의 가죽이나 뼈를 고아 만든 끈끈한 풀. 금박을 붙일 때 화로에 데워서 쓴다.","k":"낱말"},{"t":"연통 마개","d":"화로 연기가 빠져나가는 연통(굴뚝 관)을 막는 뚜껑. 닫으면 연기가 방 안에 찬다.","k":"물건"},{"t":"도록","d":"그림들을 사진이나 그림으로 모아 엮은 책. 감정인 마현주가 휴게실에서 펼쳐 읽던 책이다.","k":"낱말"},{"t":"글씨판","d":"소리를 듣지 못하는 그림과 이야기할 때 쓰는 판. 질문을 써서 보여 주면, 그림은 입 모양과 글씨판으로 대답한다.","k":"물건"},{"t":"독주홍","d":"복원가들이 쓰는 붉은 안료(물감 가루).","k":"물건","x":"=4hllSI557ZlZutElyb2wWpwl3OhTpqrcrZuaLBqvKsyyP48amNEuWr2WCZ2+W+hPdsgYjrtabhH8WZxvv8gn3q3QIqparJge7g/fT422+NhBqtFq2q3LGPgvfMxTAapdLLhbLwGPBP5f+hAQIbgc7Kte7q8A+UXKi72uS62SwLgEvv2Du/hYDhtsq9lu6tgkD4TPv73oCr22WJ3Sop8Au+wE/6ueHRm2ytn5OI7jjpDfAZgbLpqcLhmyD44uL8iR6dECu52uW6gkjMm"},{"t":"장미 향유","d":"장미 향이 나는 기름. 감정인 마현주가 늘 손에 바른다.","k":"물건","x":"coI5HeO5CvKoZHhtCqtgfWY8J/pDLWZ216b2QY7sDit2ZKZpcLRqr6dlsK87YX4UyK52O2q2qWr3OCNgPNvnZzYkdLrqdLhArn/gbzK2Q4Kkd7Ire/b+Aec2FPRl5qtoCutooOIT/TuwOqp3gCq3QY4hEud/Y6wq16dkJ6NEv+Ihkv9n"},{"t":"늙은 어부","d":"홀 동쪽 벽에 걸린 초상화. 관리인 곽두만의 아버지를 백운 화백이 50년 전에 그렸다. 복원실 문과 해 눈금이 정면으로 보인다.","k":"그림","x":"==QXKi72i+a3CqZ2OsOyDOljgutkvqtE02bxzj+grzK2ESa3euo2SIwzfX4+469iYqtFyep3ay9hPd/sfzLrarJscLhj8f49xX8rjmdEy+K3KKIhMtM+CP6qeTYhZDhhzOIwt/plEqtEtKr3oyaxXvdhTBwl7mduh6NlhW8zyP4UuSJ3+iI3uur3f8EzcnJsUutENOZ2UirwnfOhT5Lpcb7hdLwASIL5A2lQ"},{"t":"푸른 모자의 부인","d":"휴게실 동쪽 벽의 초상화. 휴게실 탁자와 홀 쪽 문, 서쪽 벽의 시계가 보인다. 칸막이 안 탕비실은 보이지 않는다.","k":"그림","x":"dpIubr7pbnomZ7w7LP4xdiNE26b3xKI2OsO3FuOrYDhhsqtit6tgJf47HT8EcYrvdHrgY7w22P49XiNEOSZ3eaZ2+GPgPNvnZzYkdLrqdLhsrD49tX8iHidEYY5uZbK+AuM4FPpreHhtVytvXWI8k/5HTQIpd7YocLhqyD42GT8jm6dEqO52OK7g/nNmOMbreromZDhlkOI5kjpDzCI2NWp30q6wnvMhT5Lpcb7hdLwASIL5A2lQ"},{"t":"쌍둥이 소녀","d":"관장실 북쪽 벽의 초상화. 금고와 남쪽 벽의 시계, 휴게실 쪽 안문, 홀 쪽 문으로 들어오는 사람이 보인다.","k":"그림","x":"eYpudr7pejK+A+06m+NE6GI3SAapCv85DOetfXYgabhon6to6f4T3n43Yqb3WYYrevY8A++xEPBsv29iAqtnwOITzfvwr6a2JGI2QwxBP/dhPfJ2Q4rldbrhZ/xTo/dmO85rZnpqZDhtzOI0DjpBXub25Gq34yqwPxM3ZqJgbLRtr6djAS8wyP4U26K3Wqr2X6q3uuthPNfifz7ibLLhbrwGPx96e6ahbb7hdTgASIL5A2lQ"},{"t":"백운 자화상","d":"복원실 이젤에 놓인 백운 화백의 자화상. 시계도 해 눈금도 보이지 않아 때는 모르고 일의 차례만 안다. 관장은 낮잠을 잘 때 이 그림에 천을 덮었다.","a":["스승의 자화상"],"k":"그림","x":"==AALfOhrv73bmr2WYYrePZ3GOc7CPBmq2tgkytl9SIT/TuwXKa2R4YhaLhryDo21P8gn6dEYY5uZba+Bed5C7qleHhlBqtllSI+fnpkuutnpqtE8CIxI/dhTJrkb7Yrafotf7J+A+08emNgKuthlytEuiMgjrMx/Wa2RI7rcz5oEy06uL8rC6dEC+K3XC7gsvdm"},{"t":"백 번째 얼굴","d":"복원실 서쪽 벽 앞에 도르래 밧줄로 매달린 큰 액자. 아침에 천으로 포장되어 아무것도 보지 못했다. 1시 30분에 내려 상회 사람들에게 보여 줄 예정이었다.","k":"그림"}]}</script>
 <script id="cb-intro-js">(function(){var v=document.getElementById('people');if(!v)return;var ds=v.querySelectorAll('details.intro');if(!ds.length||v.querySelector('.cb-intro-all'))return;
 var b=document.createElement('button');b.type='button';b.className='cb-intro-all';
 var all=function(){return Array.prototype.every.call(ds,function(d){return d.open;});};
@@ -1856,6 +1897,140 @@ b.addEventListener('click',function(){var a=all();Array.prototype.forEach.call(d
 Array.prototype.forEach.call(ds,function(d){d.addEventListener('toggle',set);});set();
 var bar=document.createElement('div');bar.className='cb-intro-bar';bar.appendChild(b);
 var grid=v.querySelector('.people');if(grid)grid.parentNode.insertBefore(bar,grid);else v.insertBefore(bar,v.firstChild);})();</script>
+<script id="cb-gloss-js">/* 낱말 풀이 (원본: engine/gloss.js — build·lib_add·mp_add 때 tools/page_upgrade.mjs가 넣는다)
+   사건에서 지어낸 말과 낯선 말에 점선 밑줄을 긋고, 누르면 풀이를 띄운다. '낱말 풀이' 버튼으로 한데 모아 본다.
+   데이터: id="cb-gloss-data" 인 JSON 스크립트 {"ns":저장 이름,"terms":[{"t":말,"a":[다른 표기],"k":갈래,"d":풀이,"x":가린 풀이}]}
+   x(가린 글)가 있는 말은 사건을 해결한 뒤(진행 상황 ns+'state'의 done) 풀어서 더 자세한 풀이를 보여 준다(1인용만). */
+(()=>{
+  const start=()=>{
+    const src=document.getElementById('cb-gloss-data'); if(!src) return;
+    let D; try{ D=JSON.parse(src.textContent||'{}'); }catch(e){ return; }
+    const T=(D.terms||[]).filter(x=>x&&x.t&&x.d); if(!T.length) return;
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const forms=[]; T.forEach((t,i)=>[t.t,...(t.a||[])].forEach(f=>{ if(f&&f.length>=2) forms.push([f,i]); }));
+    forms.sort((a,b)=>b[0].length-a[0].length);
+    const idxOf=new Map(forms.map(([f,i])=>[f,i]));
+    const SRC=forms.map(([f])=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    const RE=new RegExp(SRC,'g'), HAS=new RegExp(SRC);
+    const WORD=/[가-힣A-Za-z0-9]/;
+    const SKIP='script,style,textarea,input,select,option,button,a,label,summary,svg,h1,h2,h3,h4,code,pre,nav,.cb-g,.cb-gpop,.cb-gpanel,[data-nogloss],[contenteditable],.badge,.lk';
+    const SCOPE='section.view,[data-gscope]';
+
+    /* 밑줄 긋기: 한 화면(구역)에 같은 말은 한 번만. 펼쳐 보이는 글을 먼저, 접힌 글은 나중에 */
+    function nodes(scope,pass){
+      const out=[], w=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode(n){
+        const v=n.nodeValue; if(!v||v.length<2||!HAS.test(v)) return NodeFilter.FILTER_REJECT;
+        const p=n.parentElement; if(!p||p.closest(SKIP)||p.closest(SCOPE)!==scope) return NodeFilter.FILTER_REJECT;
+        if(pass===0&&p.closest('details:not([open])')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT; }});
+      for(let n;(n=w.nextNode());) out.push(n);
+      return out;
+    }
+    function markScope(scope){
+      const have=new Set([...scope.querySelectorAll('.cb-g')].filter(b=>b.closest(SCOPE)===scope).map(b=>+b.dataset.g));
+      for(const pass of [0,1]) for(const n of nodes(scope,pass)){
+        const s=n.nodeValue, hits=[]; RE.lastIndex=0; let m;
+        while((m=RE.exec(s))){
+          const i=idxOf.get(m[0]), pre=s[m.index-1]||'';
+          if(have.has(i)||(!T[i].in&&pre&&WORD.test(pre))) continue;
+          have.add(i); hits.push([m.index,m[0].length,i]);
+        }
+        for(let k=hits.length-1;k>=0;k--){
+          const [at,len,i]=hits[k], mid=n.splitText(at); mid.splitText(len);
+          const b=document.createElement('button');
+          b.type='button'; b.className='cb-g'; b.dataset.g=i; b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-expanded','false');
+          b.textContent=mid.nodeValue; mid.parentNode.replaceChild(b,mid);
+        }
+      }
+    }
+    const root=document.querySelector('main')||document.body;
+    let tm=0;
+    const mo=new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(run,150); });
+    function run(){ mo.disconnect(); try{ document.querySelectorAll(SCOPE).forEach(markScope); }finally{ mo.observe(root,{childList:true,subtree:true,characterData:true}); } }
+
+    /* 해결한 뒤에만 여는 풀이: 1인용은 진행 상황(ns+'state')의 done을 보고, 가린 글(x)을 푼다 */
+    const NSK=D.ns||'';
+    const solved=()=>{ if(!NSK) return false; try{ const v=JSON.parse(localStorage.getItem(NSK+'state')||'null'); return !!(v&&v.done); }catch(e){ return false; } };
+    const unveil=x=>{ try{ const k=new TextEncoder().encode(NSK||'cb'), b=Uint8Array.from(atob(x.split('').reverse().join('')),c=>c.charCodeAt(0)); for(let i=0;i<b.length;i++) b[i]^=k[i%k.length]; return new TextDecoder().decode(b); }catch(e){ return ''; } };
+    const more=i=>T[i]&&T[i].x&&solved()?unveil(T[i].x):'';
+    function item(i,full){
+      const t=T[i], x=t.x?more(i):'';
+      return `<div class="cb-gh"><b>${esc(t.t)}</b>${t.k?`<span class="cb-gk">${esc(t.k)}</span>`:''}</div>`
+        +(full&&t.a&&t.a.length?`<div class="cb-ga">${t.a.map(esc).join(' · ')}</div>`:'')
+        +`<p>${esc(t.d)}</p>`
+        +(t.x?(x?`<p class="cb-gm"><span>사건을 푼 뒤에 보는 풀이</span>${esc(x)}</p>`:`<p class="cb-glock">사건을 해결하면 더 자세한 풀이가 열려요.</p>`):'');
+    }
+
+    /* 말 하나의 풀이 (말풍선) */
+    const pop=document.createElement('div'); pop.className='cb-gpop'; pop.setAttribute('role','dialog'); pop.hidden=true; document.body.appendChild(pop);
+    let cur=null;
+    function place(){
+      if(!cur||pop.hidden) return;
+      const r=cur.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=innerHeight;
+      pop.style.left='0px'; pop.style.top='0px';
+      const pw=pop.offsetWidth, ph=pop.offsetHeight;
+      const x=Math.max(8,Math.min(r.left+r.width/2-pw/2,vw-pw-8));
+      const below=r.bottom+10+ph<=vh||r.top-10-ph<0;
+      pop.style.left=(x+scrollX)+'px'; pop.style.top=((below?r.bottom+8:r.top-8-ph)+scrollY)+'px';
+      pop.classList.toggle('up',!below);
+    }
+    function openPop(b){
+      if(cur) cur.setAttribute('aria-expanded','false');
+      cur=b; b.setAttribute('aria-expanded','true');
+      const i=+b.dataset.g; pop.setAttribute('aria-label',T[i].t+' 풀이');
+      pop.innerHTML=item(i,false)+'<button type="button" class="cb-gall">낱말 풀이 모두 보기</button>';
+      pop.hidden=false; place();
+    }
+    function closePop(){ if(pop.hidden) return; pop.hidden=true; if(cur) cur.setAttribute('aria-expanded','false'); cur=null; }
+
+    /* 모아 보기 */
+    const panel=document.createElement('div'); panel.className='cb-gpanel'; panel.hidden=true; document.body.appendChild(panel);
+    const ORDER=['장소','사람','그림','단체','물건','설정','낱말'];
+    let back=null;
+    function openPanel(from){
+      back=from||document.activeElement;
+      const G=new Map(); T.forEach((t,i)=>{ const k=t.k||'낱말'; if(!G.has(k)) G.set(k,[]); G.get(k).push(i); });
+      const rank=k=>{ const r=ORDER.indexOf(k); return r<0?ORDER.length:r; };
+      const keys=[...G.keys()].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'ko'));
+      const hasM=T.some(t=>t.x), sv=solved();
+      panel.innerHTML=`<div class="cb-gsheet" role="dialog" aria-modal="true" aria-label="낱말 풀이"><div class="cb-ghead"><b>낱말 풀이</b><button type="button" class="cb-gx">닫기</button></div>`
+        +`<p class="cb-gnote">이 사건에서 지어낸 말과 낯선 말을 모았어요. 본문에서 점선 밑줄이 있는 말을 눌러도 뜻을 볼 수 있어요.${hasM?(sv?' 사건을 해결해서 숨겨 둔 풀이도 모두 열렸어요.':' 몇몇 말은 사건을 해결하면 더 자세한 풀이가 열려요.'):''}</p>`
+        +keys.map(k=>`<h4>${esc(k)}</h4><div class="cb-glist">${G.get(k).sort((a,b)=>T[a].t.localeCompare(T[b].t,'ko')).map(i=>`<div class="cb-gitem">${item(i,true)}</div>`).join('')}</div>`).join('')
+        +`</div>`;
+      panel.hidden=false; document.documentElement.classList.add('cb-glock-scroll');
+      panel.querySelector('.cb-gx').focus();
+    }
+    function closePanel(){ if(panel.hidden) return; panel.hidden=true; document.documentElement.classList.remove('cb-glock-scroll'); if(back&&back.focus) try{ back.focus({preventScroll:true}); }catch(e){} }
+
+    document.addEventListener('click',e=>{
+      const g=e.target.closest&&e.target.closest('.cb-g');
+      if(g){ e.preventDefault(); e.stopPropagation(); if(cur===g&&!pop.hidden) closePop(); else openPop(g); return; }
+      const o=e.target.closest&&e.target.closest('.cb-gall,.cb-gopen');
+      if(o){ e.preventDefault(); e.stopPropagation(); const from=cur||o; closePop(); openPanel(from); return; }
+      if(!panel.hidden&&(e.target===panel||(e.target.closest&&e.target.closest('.cb-gx')))){ closePanel(); return; }
+      if(!pop.hidden&&!(e.target.closest&&e.target.closest('.cb-gpop'))) closePop();
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape') return;
+      if(!panel.hidden){ e.stopPropagation(); closePanel(); }
+      else if(!pop.hidden){ e.stopPropagation(); const c=cur; closePop(); if(c) c.focus(); }
+    },true);
+    addEventListener('resize',place);
+    addEventListener('hashchange',()=>{ closePop(); });
+
+    /* 들어가는 곳: 사건 개요 위, 위쪽 막대, 휴대폰 메뉴 */
+    const h2=[...document.querySelectorAll('#case h2')].find(h=>/사건 개요/.test(h.textContent));
+    if(h2&&!document.querySelector('.cb-ghint')) h2.insertAdjacentHTML('afterend',`<p class="cb-ghint"><button type="button" class="cb-gopen">낱말 풀이 <span>${T.length}</span></button><span>점선 밑줄이 있는 말을 누르면 뜻이 나와요.</span></p>`);
+    const bar=document.querySelector('.bar'), kick=document.querySelector('header .kicker');
+    if(bar&&!bar.querySelector('.cb-gopen')){ const w=bar.querySelector('.watch'), b='<button type="button" class="cb-gopen cb-gbar" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>'; if(w) w.insertAdjacentHTML('beforebegin',b); else bar.insertAdjacentHTML('beforeend',b); }
+    else if(!bar&&kick&&!kick.querySelector('.cb-gopen')) kick.insertAdjacentHTML('beforeend',' <button type="button" class="cb-gopen cb-gkick" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>');   /* 다인용 화면처럼 위쪽 막대가 없으면 머리글에 */
+    const row=document.querySelector('#msheet .row');
+    if(row&&!row.querySelector('.cb-gopen')) row.insertAdjacentHTML('afterbegin','<button type="button" class="cb-gopen">낱말 풀이</button>');
+    window.__gloss={terms:T.length,open:openPanel,solved,more};   /* 점검용 */
+    run();
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();</script>
 <script id="cb-lib-hook">/* 사건 서재 연결 — tools/lib_add.mjs(1인용)와 tools/mp_add.mjs(다인용 플레이어 화면)가 사건 페이지에 넣는다.
    서재 안(…/cases/파일.html 또는 …/mp/이름/player.html)에서 열렸고 cases.json 에 있을 때만
    '서재로' 버튼을 붙이고, (1인용이면) 연 시각을 기록하고, 서비스 워커를 등록한다. */

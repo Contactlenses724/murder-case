@@ -448,6 +448,46 @@ html.m .cam-ctl .cam-views button{min-height:0;height:auto;padding:6px 4px;font-
 html.m .cam-ctl [data-cam=reset]{margin-left:0}
 html.m .cam-pad.in-ctl{grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px}
 html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
+<style id="cb-gloss-css">.cb-g{all:unset;display:inline;cursor:help;color:inherit;font:inherit;text-decoration:underline dotted rgba(201,164,106,.9);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:3px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cb-g:hover{background:rgba(201,164,106,.16)}
+.cb-g:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:1px}
+.cb-g[aria-expanded="true"]{background:rgba(201,164,106,.24);text-decoration-style:solid}
+.cb-gpop{position:absolute;z-index:900;width:max-content;max-width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:#221719;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.5);padding:12px 14px 10px;font:400 14.5px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.cb-gpop[hidden],.cb-gpanel[hidden]{display:none!important}
+.cb-gh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:2px}
+.cb-gh b{font-size:15.5px;color:#fff}
+.cb-gk{font-size:11.5px;font-weight:700;color:var(--brass,#c9a46a);border:1px solid #5a4636;border-radius:999px;padding:0 8px;line-height:1.75}
+.cb-ga{font-size:12.5px;color:var(--mute,#a89a94)}
+.cb-gpop p,.cb-gitem p{margin:4px 0 0}
+.cb-gm{border-top:1px dashed #4d3639;padding-top:6px;margin-top:8px!important}
+.cb-gm span{display:block;font-size:12px;font-weight:700;color:var(--brass,#c9a46a)}
+.cb-glock{font-size:13px;color:var(--mute,#a89a94)}
+.cb-glock::before{content:'🔒 '}
+.cb-gall{all:unset;display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--brass,#c9a46a);cursor:pointer}
+.cb-gall:hover,.cb-gall:focus-visible{text-decoration:underline}
+.cb-ghint{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gopen{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #5a4636;background:#271a1c;color:var(--ink,#efe6e0);font:700 13.5px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cb-gopen:hover{border-color:var(--brass,#c9a46a)}
+.cb-gopen:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gopen span{font-size:12px;color:var(--brass,#c9a46a)}
+.bar .cb-gbar{flex:none;margin:0 8px 0 4px}
+.kicker .cb-gkick{min-height:26px;padding:2px 11px;margin-left:8px;font-size:12.5px;vertical-align:middle}
+#msheet .row .cb-gopen{flex:1 1 100%;justify-content:center;min-height:46px;border-radius:10px;font-size:15px;font-weight:500}
+.cb-gpanel{position:fixed;inset:0;z-index:1000;background:rgba(6,4,5,.62);display:grid;place-items:center;padding:16px}
+.cb-gsheet{box-sizing:border-box;width:min(660px,100%);max-height:min(84vh,860px);overflow:auto;overscroll-behavior:contain;background:#1c1416;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:18px;padding:0 18px 18px;box-shadow:0 24px 70px rgba(0,0,0,.6);font:400 15px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.cb-ghead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1416;padding:14px 0 10px;border-bottom:1px solid #3a292c}
+.cb-ghead b{font-size:18px;color:#fff}
+.cb-gx{all:unset;box-sizing:border-box;min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #4d3639;background:#271a1c;font-size:14px;cursor:pointer}
+.cb-gx:hover{border-color:var(--brass,#c9a46a)}
+.cb-gx:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gnote{margin:10px 0 4px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gsheet h4{margin:16px 0 6px;font-size:13px;letter-spacing:.04em;color:var(--brass,#c9a46a)}
+.cb-glist{display:grid;gap:8px}
+.cb-gitem{border:1px solid #3a292c;border-radius:12px;padding:10px 12px;background:#221819}
+html.cb-glock-scroll{overflow:hidden}
+html.m .cb-gpanel{place-items:end stretch;padding:0}
+html.m .cb-gsheet{width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.cb-g{transition:none}}</style>
 <!--cb-lib-head--><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><!--/cb-lib-head-->
 </head>
 <body>
@@ -506,11 +546,11 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 </svg></div>
   <div class="facts3"><div class="fact alert"><div class="t">별당의 주인</div><div class="d">정오, 혼자 들던 점심 앞에서 숨져 있었다</div></div><div class="fact"><div class="t">물금 자</div><div class="d">별당에 오른 무게가 1분마다 남았다</div></div><div class="fact"><div class="t">사고?</div><div class="d">순검소 1차 판단: 약차에 깊이 잠들어 숨이 막힌 사고</div></div></div>
   <div class="cols" style="margin-top:30px">
-    <div><h2>사건 개요</h2><p>운무산 계곡 위에는 땅에 닿지 않는 찻집이 있다. 마흔 해 전 대차인 <b>백도겸</b>이 사들인 뜬돌 위에 지은 '부운각'이다. 안개가 맺힌 찻잎으로 덖는 운무차는 산 아래 장터까지 이름이 났고, 찻집에 오르려면 땅의 승강 바구니 앞 저울에서 몸무게부터 재야 한다. 뜬돌은 실린 무게만큼 정직하게 가라앉기 때문이다.</p>
-<p>백도겸은 오늘 오후 1시, 다회 손님들 앞에서 세 가지를 밝히겠다고 알려 두었다. 후계자, 구름상단과의 거래, 그리고 '이 집의 묵은 빚'. 수제자 <b>하윤오</b>는 파문될 것이라는 말을 들었고, 약사 <b>도진명</b>은 약방을 내놓으라는 말을, 구름상단 행수 <b>모가람</b>은 거래가 끊기고 뱃짐이 드러날 것이라는 말을 들었다. 시중 <b>연소이</b>는 작년 봄 언니를 잃은 뒤로 그 발표를 기다리지 않았다.</p>
-<p>정오가 가까워지자 백도겸은 여느 날처럼 구름다리를 건너 별당 청연실로 들어갔다. 혼자 점심을 들고 차를 마시는 그의 오랜 습관이다. 본채 큰방에서는 손님들의 점심이 차려졌다. 12시 10분, 날마다 그렇듯 정오 운무가 계곡에서 올라와 구름다리를 하얗게 덮었다.</p>
-<p>12시 45분, 등실지기가 본채 등실을 돌다가 백도겸의 명등이 꺼진 것을 보았다. 명등은 그 사람의 숨이 멎을 때에만 꺼진다. 그가 큰방에 알리러 오는 사이, 12시 50분 상을 치우러 별당에 간 연소이가 방석 위에 누운 백도겸을 발견했다. 찬합은 뚜껑이 덮인 채였다.</p>
-<p>순검소는 약차를 마시고 깊이 잠든 노인이 방석에 얼굴을 묻은 채 숨이 막힌 사고로 보고 있다. 하지만 별당 밑의 물금 자는 그 정오에 누군가가 몇 번이나 마루에 올랐다는 것을 숫자로 남겼다. 당신은 그 숫자와 네 사람의 말을 맞춰 보는 수사관이다.</p></div>
+    <div><h2>사건 개요</h2><p>운무산 계곡 위에는 땅에 닿지 않는 찻집이 있다. 40년 전 대차인 <b>백도겸</b>이 하늘에 뜬 바위인 뜬돌을 사들여 그 위에 지은 '부운각'이다. 안개가 맺힌 찻잎을 덖어 만드는 운무차는 산 아래 장터까지 이름이 났다. 이 찻집에 오르려면 먼저 땅에 있는 승강 바구니 앞 저울에서 몸무게부터 재야 한다. 뜬돌은 실린 무게만큼 정직하게 가라앉기 때문이다.</p>
+<p>백도겸은 오늘 오후 1시에 다회 손님들 앞에서 세 가지를 밝히겠다고 미리 알려 두었다. 누구를 후계자로 삼을지, 구름상단과의 거래를 어떻게 할지, 그리고 '이 집의 묵은 빚'이었다. 수제자 <b>하윤오</b>는 파문당할 것이라는 말을 들었고, 약사 <b>도진명</b>은 약방을 내놓으라는 말을 들었다. 구름상단 행수 <b>모가람</b>은 거래가 끊기고, 몰래 실어 나르던 뱃짐까지 드러날 것이라는 말을 들었다. 시중을 드는 <b>연소이</b>는 발표와 상관없이, 작년 봄 언니를 잃은 일로 백도겸을 원망하고 있었다.</p>
+<p>정오가 가까워지자 백도겸은 여느 날처럼 구름다리를 건너 별당 청연실로 들어갔다. 별당에서 혼자 점심을 먹고 차를 마시는 것은 그의 오랜 습관이었다. 그동안 본채 큰방에는 손님들의 점심상이 차려졌다. 12시 10분, 여느 날처럼 정오 운무가 계곡에서 올라와 구름다리를 하얗게 덮었다.</p>
+<p>12시 45분, 본채 등실을 둘러보던 등실지기가 백도겸의 명등이 꺼진 것을 보았다. 명등은 그 사람의 숨이 멎을 때에만 꺼진다. 등실지기가 큰방에 알리러 오는 사이, 12시 50분에 상을 치우러 별당에 간 연소이가 방석 위에 누운 백도겸을 발견했다. 점심 찬합은 뚜껑이 덮인 채였다.</p>
+<p>순검소는 약차를 마시고 깊이 잠든 노인이 방석에 얼굴을 묻은 채 숨이 막힌 사고로 보고 있다. 하지만 별당 밑의 물금 자에는 그 정오에 누군가 몇 번이나 별당 마루에 올랐다는 기록이 숫자로 남아 있었다. 당신은 수사관이다. 그 숫자와 네 사람의 말을 맞춰 보아야 한다.</p></div>
     <div class="panel"><h3>밝혀낼 것</h3><ol class="rules" style="color:var(--ink)"><li><b>범인</b>은 누구인가 — 실제로 백도겸의 숨을 끊은 사람</li><li>백도겸은 <b>무엇으로, 언제</b> 숨졌나</li><li>물금 자에 찍힌 <b>66kg</b>은 누구였나</li><li>나머지 세 사람이 <b>각각 무엇을</b> 했나, 그리고 <b>결정적 근거</b>는</li></ol><p class="note" style="margin-top:12px">네 사람 모두 무언가를 했습니다. 마지막에 숨을 끊은 사람이 범인입니다.</p>
       <div class="startbtn"><a class="btnlink" href="#scene" data-start>수사 시작 →</a></div></div>
   </div>
@@ -542,7 +582,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 
 <section class="view wrap" id="scene" data-view="scene" hidden>
   <h2>현장</h2>
-  <p class="note">발견 직후의 부운각입니다. 지붕을 걷어 냈고 벽은 반투명하게 그렸습니다. 왼쪽 작은 섬이 별당 청연실, 오른쪽이 본채입니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
+  <p class="note">백도겸이 발견된 직후의 부운각입니다. 안이 보이도록 지붕을 걷어 냈고, 벽은 반투명하게 그렸습니다. 왼쪽의 작은 섬이 별당 청연실, 오른쪽이 본채입니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
   <div class="scene-wrap">
     <div>
       <div class="fig3d" id="fig3d"><div class="fallback" id="fallback3d">3D 현장을 불러오는 중…</div></div>
@@ -608,7 +648,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
       <text x="22" y="220">       잠결에 책상 모서리에 부딪힌 것으로 봄</text>
     </g>
   </svg>
-  <div class="body"><h3>순검소 1차 보고</h3><ul><li>순검소는 사고로 보고 있다. 그러나 오늘 13시에 백도겸이 무엇을 발표하려 했는지 아는 사람은 모두 고개를 젓는다.</li></ul></div>
+  <div class="body"><h3>순검소 1차 보고</h3><ul><li>순검소는 사고로 보고 있다. 그러나 오늘 오후 1시에 백도겸이 무엇을 발표하려 했는지 물으면, 다들 고개를 젓는다.</li></ul></div>
 </article><article class="ev">
   <svg viewBox="0 0 700 320" role="img" aria-label="부운각을 남쪽에서 본 옆모습. 별당은 따로 떠 있고 구름다리는 본채에 매달려 있다. 별당 밑에 물금 자.">
     <rect width="700" height="320" fill="#cfe3f2"/>
@@ -669,14 +709,14 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <p class="note">용의자는 넷입니다. 아래는 각자의 자기소개와 1차 조사 때 한 말입니다. 심문에서는 이 사람들에게 직접 질문하게 됩니다.</p>
   <div class="people">
 <article class="person victim"><div class="av">백</div><div><h3>백도겸 · 피해자</h3><div class="meta">63세 · 구름 찻집 '부운각' 주인, 운무차의 대차인 · 날마다 정오에 별당 청연실에서 혼자 점심을 들고 차를 마신다</div>
-<p>마흔 해 전 운무산 계곡 위에 떠 있는 뜬돌을 사들여 찻집을 지었다. 안개가 맺힌 찻잎으로 덖는 '운무차'는 그의 이름과 함께 산 아래까지 알려졌다. 사람들은 그를 '차 앞에서는 성인, 차 밖에서는 장사꾼'이라고 불렀다.</p>
-<p>오늘 13시, 다회 손님들 앞에서 세 가지를 밝히겠다고 미리 알려 두었다. 후계자 지명, 구름상단과의 거래, 그리고 '이 집의 묵은 빚'. 무슨 내용인지는 본인만 알았다. 몇 달째 심장약을 먹고 있었다.</p></div></article>
-<article class="person"><div class="av">윤</div><div><h3>하윤오 · 수제자</h3><div class="meta">34세 · 부운각 22년 · 차고 담당</div>
-<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">하윤오입니다. 열두 살에 이 구름 위로 올라와 스승님 밑에서 찻잎을 덖었습니다. 스물두 해째입니다. 부운각의…</span><span class="tg" aria-hidden="true"></span></summary><p>하윤오입니다. 열두 살에 이 구름 위로 올라와 스승님 밑에서 찻잎을 덖었습니다. 스물두 해째입니다. 부운각의 운무차 맛은 바뀐 적이 없다고들 하지요. 그 맛을 지난 십 년 동안 지켜 온 손이 누구 손인지는 이 집 사람이면 다 압니다. 그런데 스승님은 오늘 13시에 저를 내보낸다고 하셨습니다. 제가 스승님의 차 비법을 산 아래로 빼돌렸다고요. 저는 화내지 않았습니다. 차고에 가서 차를 갈았을 뿐입니다.</p></details>
-<p class="note"><b>동기</b> — 13시에 파문될 예정이었다. 스승은 그가 차 비법을 빼돌렸다고 했지만, 그는 그 차가 자기 차라고 믿는다.</p>
+<p>40년 전 운무산 계곡 위에 떠 있는 뜬돌을 사들여 찻집을 지었다. 안개가 맺힌 찻잎을 덖어 만드는 '운무차'는 그의 이름과 함께 산 아래까지 알려졌다. 사람들은 그를 '차 앞에서는 성인, 차 밖에서는 장사꾼'이라고 불렀다.</p>
+<p>오늘 오후 1시에 다회 손님들 앞에서 세 가지를 밝히겠다고 미리 알려 두었다. 후계자 지명, 구름상단과의 거래, 그리고 '이 집의 묵은 빚'이다. 자세한 내용은 그만 알았다. 몇 달째 심장약을 먹고 있었다.</p></div></article>
+<article class="person"><div class="av">윤</div><div><h3>하윤오 · 수제자</h3><div class="meta">34세 · 부운각에서 22년째 · 차고 담당</div>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">하윤오입니다. 열두 살에 이 구름 위로 올라와 스승님 밑에서 찻잎을 덖었습니다. 올해로 22년째입니다. 부운…</span><span class="tg" aria-hidden="true"></span></summary><p>하윤오입니다. 열두 살에 이 구름 위로 올라와 스승님 밑에서 찻잎을 덖었습니다. 올해로 22년째입니다. 부운각의 운무차 맛은 바뀐 적이 없다고들 하지요. 그 맛을 지난 십 년 동안 지켜 온 손이 누구 손인지는 이 집 사람이면 다 압니다. 그런데 스승님은 오늘 오후 1시에 저를 내보낸다고 하셨습니다. 제가 스승님의 차 비법을 산 아래로 빼돌렸다고요. 저는 화내지 않았습니다. 차고에 가서 차를 갈았을 뿐입니다.</p></details>
+<p class="note"><b>동기</b> — 오후 1시에 파문될 예정이었다. 스승은 그가 차 비법을 빼돌렸다고 했지만, 그는 지금의 운무차 맛을 지켜 온 것이 자기라고 믿는다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"11시 28분 스승님을 다리 앞까지 모셨습니다. 정오 넘어서는 차고에서 차를 갈았습니다."</blockquote></div></article>
 <article class="person"><div class="av">도</div><div><h3>도진명 · 약사</h3><div class="meta">45세 · 부운각 전속 약사 · 약방</div>
-<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">도진명이오. 부운각 전속 약사요. 어르신 심장약과 손님들 체한 속을 내가 다 돌보지. 약방은 주방 옆 작은 …</span><span class="tg" aria-hidden="true"></span></summary><p>도진명이오. 부운각 전속 약사요. 어르신 심장약과 손님들 체한 속을 내가 다 돌보지. 약방은 주방 옆 작은 방이오. 3년 전, 내가 지은 약을 먹고 산 아래 아이 하나가 숨을 거둔 일이 있었소. 내 잘못인지 아닌지는 지금도 모르오. 어르신은 그 일을 덮어 주셨고, 그 뒤로 해마다 값을 받아 가셨지. 오늘은 약방 문서를 통째로 넘기라 하셨소. 13시에, 손님들 앞에서 말이오.</p></details>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">도진명이오. 부운각 전속 약사요. 어르신 심장약과 손님들 체한 속을 내가 다 돌보지. 약방은 주방 옆 작은 …</span><span class="tg" aria-hidden="true"></span></summary><p>도진명이오. 부운각 전속 약사요. 어르신 심장약과 손님들 체한 속을 내가 다 돌보지. 약방은 주방 옆 작은 방이오. 3년 전, 내가 지은 약을 먹고 산 아래 아이 하나가 숨을 거둔 일이 있었소. 내 잘못인지 아닌지는 지금도 모르오. 어르신은 그 일을 덮어 주셨고, 그 뒤로 해마다 값을 받아 가셨지. 오늘은 약방 문서를 통째로 넘기라 하셨소. 오후 1시에, 손님들 앞에서 말이오.</p></details>
 <p class="note"><b>동기</b> — 3년 전의 약 사고를 빌미로 해마다 돈을 뜯겼고, 오늘은 약방을 통째로 내놓으라는 말을 들었다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"약차는 늘 내가 달이오. 정오 무렵엔 다친 다동을 돌보느라 주방에 있었소."</blockquote></div></article>
 <article class="person"><div class="av">모</div><div><h3>모가람 · 구름상단 행수</h3><div class="meta">51세 · 다회 손님 · 운무차 독점 거래 10년</div>
@@ -1778,6 +1818,7 @@ renderAll();
 show(location.hash.slice(1) || store.get('view','case'));
 }
 </script>
+<script type="application/json" id="cb-gloss-data">{"v":1,"ns":"solo.20261201.","terms":[{"t":"운무산","d":"부운각이 떠 있는 계곡이 있는 산. 날마다 한낮이면 계곡에서 짙은 안개(운무)가 올라온다.","k":"장소"},{"t":"부운각","d":"운무산 계곡 위 뜬돌에 지은 구름 찻집. 본채와 별당 청연실이 따로 떠 있고, 둘은 구름다리 하나로만 이어진다. 땅과는 승강 바구니로 오간다.","k":"장소"},{"t":"별당","d":"본채와 따로 떨어져 떠 있는 작은 건물. 부운각의 별당 이름이 청연실이고, 백도겸이 날마다 혼자 점심을 먹고 차를 마시던 곳이다.","a":["청연실"],"k":"장소"},{"t":"등실","d":"본채에서 명등을 걸어 두는 방. 부운각에 머무는 사람마다 명등이 하나씩 걸린다.","k":"장소"},{"t":"뜬돌","d":"하늘에 떠 있는 바위. 위에 실린 무게가 1kg 늘면 정확히 1cm 가라앉고, 줄면 그만큼 떠오른다(이 사건의 세계).","k":"설정"},{"t":"구름다리","d":"본채와 별당을 잇는 길이 8m의 널다리. 본채에 매달려 있어, 다리 위 사람의 무게는 별당에 실리지 않는다.","k":"물건"},{"t":"물금 자","d":"별당 밑에 매단 눈금 자. 별당이 가라앉은 깊이를 매분 정각에 적는다. 1cm는 1kg이고, 1kg에 못 미치는 무게는 버리고 적는다. 빈 별당이 0이다.","k":"물건","x":"=8hk5utp2KY7P/pDl2b2RI4rcXVRex06mLcmymdEC+K3VVUXC51US252S0YmZTJuC/E/4/5s1y9mB2tE8eaxPB89fa7sbLxHSm72ya7gg3dma252Sk4kZTpqC/EzcnpiiutENOZ2ZUVRXR02uLMq/mdjamNEGS7go79nOw6oZHrhYDhtzOI0DjpDxCI2YEVWIcgBLT/gXLb3oeK3WIbrerI5A+0Xia52yap2rCI2O8e9D+PnbTona7ImbLhtyDo6ZXctX6dt5mNEcoI5Hu/6DzLgeHhgvydVFllWPNfidz7ibLLhbfAHPx96e66hbb7hdvQASIL5A2lQ"},{"t":"명등","d":"부운각에 머무는 사람마다 이름을 새겨 거는 등. 그 사람의 숨이 멎는 순간 꺼지고, 잠들거나 정신을 잃어도 꺼지지 않는다. 꺼진 뒤에는 걸려 있는 동안 심지에 1분에 한 겹씩 재가 앉는다.","k":"설정","x":"eYpud7bkeLZ1G+0452NtEqtAAAhrlOoXeNlmYuti1qtEc2axDb+gD/52Q4ataL6pera2Hq1RO06uePwBSAIlFvt7EOlqsy9gi2tEeYZpESO+fa6rcLRtj6dunK8TV3dmfMAEyGI3e6q3Osv5EOeudDbldrZucLxn8fo6ZXcEo+a3OCo22GKhd/Nm"},{"t":"정오 운무","d":"날마다 한낮에 계곡에서 올라와 구름다리를 덮는 짙은 안개. 오늘은 12시 10분부터 40분까지 덮였고, 그동안 본채에서는 다리 위가 보이지 않는다.","k":"설정"},{"t":"승강 바구니","d":"땅과 부운각을 오르내리는 바구니. 바구니 앞 저울에서 사람과 짐의 무게를 재고 저울 장부에 적는다.","k":"물건"},{"t":"저울 장부","d":"승강 바구니 앞 저울에서 잰 사람과 짐의 무게를 적은 장부. 오늘은 모두 아침 10시 무렵에 무게를 재고 올라왔다.","k":"물건"},{"t":"대차인","d":"차를 만들고 우리는 일에서 으뜸인 사람을 높여 부르는 말. 부운각 주인 백도겸을 가리킨다.","k":"사람"},{"t":"운무차","d":"안개가 맺힌 찻잎을 덖어 만든 부운각의 차. 산 아래 장터까지 이름난 명물이다.","k":"물건"},{"t":"덖다","d":"찻잎 같은 것을 물기 없이 솥에 넣고, 타지 않을 만큼 볶아 익히는 일.","a":["덖어","덖었","덖는"],"k":"낱말"},{"t":"다회","d":"차를 마시며 모이는 자리. 오늘 부운각에 산 아래 차인(차를 즐기는 사람) 여섯이 손님으로 왔다.","k":"낱말"},{"t":"구름상단","d":"산 아래 장터에 운무차를 대는 상인 무리(상단). 10년째 부운각 차를 혼자 받아 왔다. 모가람이 이끈다.","k":"단체"},{"t":"행수","d":"상단 같은 무리를 이끄는 우두머리.","k":"낱말"},{"t":"파문","d":"스승이 제자를 집안이나 가르침에서 내쫓는 일.","k":"낱말","in":1},{"t":"순검소","d":"이 세계에서 사건을 맡아 조사하는 관청. 우리로 치면 경찰서다.","k":"단체"},{"t":"등실지기","d":"등실을 지키며 30분마다 명등을 둘러보는 사람. 이름은 은방울이다.","k":"사람"},{"t":"다동","d":"찻집에서 잔심부름을 하는 아이. 열 살 다동 보리는 오늘 낮에 손을 데었다.","k":"낱말"},{"t":"찬합","d":"반찬이나 떡을 담는 여러 층짜리 그릇.","k":"낱말","x":"==gHWWKh0r/nkSK3SEbkenomF/E2tj5swutEFCq3UGaxPL/gTpJrcjLicLBsvK81eX49hqdgCqtFewblF/+yDufudjLrdbhhm6ti8f4THPb312r2WEKgY7q8A+ewEHBsv2Nq2ytEu+thb7uw9ar3BGq3QYKpEyP+f+4pbLBvw6NEburgA/9n"},{"t":"차고","d":"부운각에서 찻잎을 보관하고 가는 방. 하윤오가 맡고 있다.","k":"장소"},{"t":"차포","d":"차를 거르거나 닦을 때 쓰는 삼베 천.","k":"물건","x":"==wHUmr2OK522yJhMNv0FnqrZX7oeDhtISIwanpDtSr3hGq306qwPBcyYqoubLRp8mNn9O8xcP4UCE5gYn6oenblF/E6y/5qvytEx+q3k+owPRv8fe5ucb5uaLBkhW8zyP4UyC52e672aCo3O885DKvjdDhomqtjcmtkDf43pLcEkir2SqK3WK7g0rvn"},{"t":"잠꽃","d":"깊은 잠을 부르는 약재 가루. 약사 도진명의 약방에 있다.","k":"물건","x":"==AAVub2pOq36eqwPhf5Y6qlcLrlarJue7w2xP4ycuNt9q9hCutEy68hT/uw9eZ2ySI2IWIxPB04UXcsX6duh69k2W8TQrMmeG42SUYoeDhqzOI4p/5p+2tEhGq3YKowSn/gTp6hbvQBW46ue/hXMtt7CTrmZXbkeTbvF/kQLjfxlqb27Oq3QYKpEyOyfaLpdLRvEitvbW8ToL/nGmL3SEaiZDhi0OIwx/pDF2q37+I2QYrnFCP5f6gtamdE2+K3xOZhMH/n"},{"t":"검은갓","d":"독이 있는 검은 버섯(이 사건 속 세계의 독초).","k":"물건"},{"t":"구름 우물","d":"운무가 맺혀 고이는 우물. 물에 은빛 가루가 섞여 반짝인다. 찻물은 이 물을 끓여 걸러 쓰므로 가루가 없다.","a":["구름 우물물"],"k":"물건"},{"t":"문진","d":"종이나 책장이 날리지 않게 눌러 두는 묵직한 물건. 청연실 책상 위에 청동 문진이 있었다.","k":"낱말","x":"==AAVub2x6q3UCaxPhOyfaYucLRiZmNhvK8TsL/nWOo226b3DCY2OMe+EucmbDhvW2tsX6tt6H4TdpoubbpgaLBuAW8T87PmO0akZ3oqeTblCfNwEOlmsytENOZ2cSZxXTMhEzr2QoKrarogYrK4H69wFHBun2tF2Sp3O88/EONsdDhH1CY2JAgDzf+gB9REE+a36y62y6ZhEXMm"}]}</script>
 <script id="cb-intro-js">(function(){var v=document.getElementById('people');if(!v)return;var ds=v.querySelectorAll('details.intro');if(!ds.length||v.querySelector('.cb-intro-all'))return;
 var b=document.createElement('button');b.type='button';b.className='cb-intro-all';
 var all=function(){return Array.prototype.every.call(ds,function(d){return d.open;});};
@@ -1786,6 +1827,140 @@ b.addEventListener('click',function(){var a=all();Array.prototype.forEach.call(d
 Array.prototype.forEach.call(ds,function(d){d.addEventListener('toggle',set);});set();
 var bar=document.createElement('div');bar.className='cb-intro-bar';bar.appendChild(b);
 var grid=v.querySelector('.people');if(grid)grid.parentNode.insertBefore(bar,grid);else v.insertBefore(bar,v.firstChild);})();</script>
+<script id="cb-gloss-js">/* 낱말 풀이 (원본: engine/gloss.js — build·lib_add·mp_add 때 tools/page_upgrade.mjs가 넣는다)
+   사건에서 지어낸 말과 낯선 말에 점선 밑줄을 긋고, 누르면 풀이를 띄운다. '낱말 풀이' 버튼으로 한데 모아 본다.
+   데이터: id="cb-gloss-data" 인 JSON 스크립트 {"ns":저장 이름,"terms":[{"t":말,"a":[다른 표기],"k":갈래,"d":풀이,"x":가린 풀이}]}
+   x(가린 글)가 있는 말은 사건을 해결한 뒤(진행 상황 ns+'state'의 done) 풀어서 더 자세한 풀이를 보여 준다(1인용만). */
+(()=>{
+  const start=()=>{
+    const src=document.getElementById('cb-gloss-data'); if(!src) return;
+    let D; try{ D=JSON.parse(src.textContent||'{}'); }catch(e){ return; }
+    const T=(D.terms||[]).filter(x=>x&&x.t&&x.d); if(!T.length) return;
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const forms=[]; T.forEach((t,i)=>[t.t,...(t.a||[])].forEach(f=>{ if(f&&f.length>=2) forms.push([f,i]); }));
+    forms.sort((a,b)=>b[0].length-a[0].length);
+    const idxOf=new Map(forms.map(([f,i])=>[f,i]));
+    const SRC=forms.map(([f])=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    const RE=new RegExp(SRC,'g'), HAS=new RegExp(SRC);
+    const WORD=/[가-힣A-Za-z0-9]/;
+    const SKIP='script,style,textarea,input,select,option,button,a,label,summary,svg,h1,h2,h3,h4,code,pre,nav,.cb-g,.cb-gpop,.cb-gpanel,[data-nogloss],[contenteditable],.badge,.lk';
+    const SCOPE='section.view,[data-gscope]';
+
+    /* 밑줄 긋기: 한 화면(구역)에 같은 말은 한 번만. 펼쳐 보이는 글을 먼저, 접힌 글은 나중에 */
+    function nodes(scope,pass){
+      const out=[], w=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode(n){
+        const v=n.nodeValue; if(!v||v.length<2||!HAS.test(v)) return NodeFilter.FILTER_REJECT;
+        const p=n.parentElement; if(!p||p.closest(SKIP)||p.closest(SCOPE)!==scope) return NodeFilter.FILTER_REJECT;
+        if(pass===0&&p.closest('details:not([open])')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT; }});
+      for(let n;(n=w.nextNode());) out.push(n);
+      return out;
+    }
+    function markScope(scope){
+      const have=new Set([...scope.querySelectorAll('.cb-g')].filter(b=>b.closest(SCOPE)===scope).map(b=>+b.dataset.g));
+      for(const pass of [0,1]) for(const n of nodes(scope,pass)){
+        const s=n.nodeValue, hits=[]; RE.lastIndex=0; let m;
+        while((m=RE.exec(s))){
+          const i=idxOf.get(m[0]), pre=s[m.index-1]||'';
+          if(have.has(i)||(!T[i].in&&pre&&WORD.test(pre))) continue;
+          have.add(i); hits.push([m.index,m[0].length,i]);
+        }
+        for(let k=hits.length-1;k>=0;k--){
+          const [at,len,i]=hits[k], mid=n.splitText(at); mid.splitText(len);
+          const b=document.createElement('button');
+          b.type='button'; b.className='cb-g'; b.dataset.g=i; b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-expanded','false');
+          b.textContent=mid.nodeValue; mid.parentNode.replaceChild(b,mid);
+        }
+      }
+    }
+    const root=document.querySelector('main')||document.body;
+    let tm=0;
+    const mo=new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(run,150); });
+    function run(){ mo.disconnect(); try{ document.querySelectorAll(SCOPE).forEach(markScope); }finally{ mo.observe(root,{childList:true,subtree:true,characterData:true}); } }
+
+    /* 해결한 뒤에만 여는 풀이: 1인용은 진행 상황(ns+'state')의 done을 보고, 가린 글(x)을 푼다 */
+    const NSK=D.ns||'';
+    const solved=()=>{ if(!NSK) return false; try{ const v=JSON.parse(localStorage.getItem(NSK+'state')||'null'); return !!(v&&v.done); }catch(e){ return false; } };
+    const unveil=x=>{ try{ const k=new TextEncoder().encode(NSK||'cb'), b=Uint8Array.from(atob(x.split('').reverse().join('')),c=>c.charCodeAt(0)); for(let i=0;i<b.length;i++) b[i]^=k[i%k.length]; return new TextDecoder().decode(b); }catch(e){ return ''; } };
+    const more=i=>T[i]&&T[i].x&&solved()?unveil(T[i].x):'';
+    function item(i,full){
+      const t=T[i], x=t.x?more(i):'';
+      return `<div class="cb-gh"><b>${esc(t.t)}</b>${t.k?`<span class="cb-gk">${esc(t.k)}</span>`:''}</div>`
+        +(full&&t.a&&t.a.length?`<div class="cb-ga">${t.a.map(esc).join(' · ')}</div>`:'')
+        +`<p>${esc(t.d)}</p>`
+        +(t.x?(x?`<p class="cb-gm"><span>사건을 푼 뒤에 보는 풀이</span>${esc(x)}</p>`:`<p class="cb-glock">사건을 해결하면 더 자세한 풀이가 열려요.</p>`):'');
+    }
+
+    /* 말 하나의 풀이 (말풍선) */
+    const pop=document.createElement('div'); pop.className='cb-gpop'; pop.setAttribute('role','dialog'); pop.hidden=true; document.body.appendChild(pop);
+    let cur=null;
+    function place(){
+      if(!cur||pop.hidden) return;
+      const r=cur.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=innerHeight;
+      pop.style.left='0px'; pop.style.top='0px';
+      const pw=pop.offsetWidth, ph=pop.offsetHeight;
+      const x=Math.max(8,Math.min(r.left+r.width/2-pw/2,vw-pw-8));
+      const below=r.bottom+10+ph<=vh||r.top-10-ph<0;
+      pop.style.left=(x+scrollX)+'px'; pop.style.top=((below?r.bottom+8:r.top-8-ph)+scrollY)+'px';
+      pop.classList.toggle('up',!below);
+    }
+    function openPop(b){
+      if(cur) cur.setAttribute('aria-expanded','false');
+      cur=b; b.setAttribute('aria-expanded','true');
+      const i=+b.dataset.g; pop.setAttribute('aria-label',T[i].t+' 풀이');
+      pop.innerHTML=item(i,false)+'<button type="button" class="cb-gall">낱말 풀이 모두 보기</button>';
+      pop.hidden=false; place();
+    }
+    function closePop(){ if(pop.hidden) return; pop.hidden=true; if(cur) cur.setAttribute('aria-expanded','false'); cur=null; }
+
+    /* 모아 보기 */
+    const panel=document.createElement('div'); panel.className='cb-gpanel'; panel.hidden=true; document.body.appendChild(panel);
+    const ORDER=['장소','사람','그림','단체','물건','설정','낱말'];
+    let back=null;
+    function openPanel(from){
+      back=from||document.activeElement;
+      const G=new Map(); T.forEach((t,i)=>{ const k=t.k||'낱말'; if(!G.has(k)) G.set(k,[]); G.get(k).push(i); });
+      const rank=k=>{ const r=ORDER.indexOf(k); return r<0?ORDER.length:r; };
+      const keys=[...G.keys()].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'ko'));
+      const hasM=T.some(t=>t.x), sv=solved();
+      panel.innerHTML=`<div class="cb-gsheet" role="dialog" aria-modal="true" aria-label="낱말 풀이"><div class="cb-ghead"><b>낱말 풀이</b><button type="button" class="cb-gx">닫기</button></div>`
+        +`<p class="cb-gnote">이 사건에서 지어낸 말과 낯선 말을 모았어요. 본문에서 점선 밑줄이 있는 말을 눌러도 뜻을 볼 수 있어요.${hasM?(sv?' 사건을 해결해서 숨겨 둔 풀이도 모두 열렸어요.':' 몇몇 말은 사건을 해결하면 더 자세한 풀이가 열려요.'):''}</p>`
+        +keys.map(k=>`<h4>${esc(k)}</h4><div class="cb-glist">${G.get(k).sort((a,b)=>T[a].t.localeCompare(T[b].t,'ko')).map(i=>`<div class="cb-gitem">${item(i,true)}</div>`).join('')}</div>`).join('')
+        +`</div>`;
+      panel.hidden=false; document.documentElement.classList.add('cb-glock-scroll');
+      panel.querySelector('.cb-gx').focus();
+    }
+    function closePanel(){ if(panel.hidden) return; panel.hidden=true; document.documentElement.classList.remove('cb-glock-scroll'); if(back&&back.focus) try{ back.focus({preventScroll:true}); }catch(e){} }
+
+    document.addEventListener('click',e=>{
+      const g=e.target.closest&&e.target.closest('.cb-g');
+      if(g){ e.preventDefault(); e.stopPropagation(); if(cur===g&&!pop.hidden) closePop(); else openPop(g); return; }
+      const o=e.target.closest&&e.target.closest('.cb-gall,.cb-gopen');
+      if(o){ e.preventDefault(); e.stopPropagation(); const from=cur||o; closePop(); openPanel(from); return; }
+      if(!panel.hidden&&(e.target===panel||(e.target.closest&&e.target.closest('.cb-gx')))){ closePanel(); return; }
+      if(!pop.hidden&&!(e.target.closest&&e.target.closest('.cb-gpop'))) closePop();
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape') return;
+      if(!panel.hidden){ e.stopPropagation(); closePanel(); }
+      else if(!pop.hidden){ e.stopPropagation(); const c=cur; closePop(); if(c) c.focus(); }
+    },true);
+    addEventListener('resize',place);
+    addEventListener('hashchange',()=>{ closePop(); });
+
+    /* 들어가는 곳: 사건 개요 위, 위쪽 막대, 휴대폰 메뉴 */
+    const h2=[...document.querySelectorAll('#case h2')].find(h=>/사건 개요/.test(h.textContent));
+    if(h2&&!document.querySelector('.cb-ghint')) h2.insertAdjacentHTML('afterend',`<p class="cb-ghint"><button type="button" class="cb-gopen">낱말 풀이 <span>${T.length}</span></button><span>점선 밑줄이 있는 말을 누르면 뜻이 나와요.</span></p>`);
+    const bar=document.querySelector('.bar'), kick=document.querySelector('header .kicker');
+    if(bar&&!bar.querySelector('.cb-gopen')){ const w=bar.querySelector('.watch'), b='<button type="button" class="cb-gopen cb-gbar" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>'; if(w) w.insertAdjacentHTML('beforebegin',b); else bar.insertAdjacentHTML('beforeend',b); }
+    else if(!bar&&kick&&!kick.querySelector('.cb-gopen')) kick.insertAdjacentHTML('beforeend',' <button type="button" class="cb-gopen cb-gkick" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>');   /* 다인용 화면처럼 위쪽 막대가 없으면 머리글에 */
+    const row=document.querySelector('#msheet .row');
+    if(row&&!row.querySelector('.cb-gopen')) row.insertAdjacentHTML('afterbegin','<button type="button" class="cb-gopen">낱말 풀이</button>');
+    window.__gloss={terms:T.length,open:openPanel,solved,more};   /* 점검용 */
+    run();
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();</script>
 <script id="cb-lib-hook">/* 사건 서재 연결 — tools/lib_add.mjs(1인용)와 tools/mp_add.mjs(다인용 플레이어 화면)가 사건 페이지에 넣는다.
    서재 안(…/cases/파일.html 또는 …/mp/이름/player.html)에서 열렸고 cases.json 에 있을 때만
    '서재로' 버튼을 붙이고, (1인용이면) 연 시각을 기록하고, 서비스 워커를 등록한다. */

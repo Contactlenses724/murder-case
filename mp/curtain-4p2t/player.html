@@ -345,6 +345,46 @@ html.m .cam-ctl .cam-views button{min-height:0;height:auto;padding:6px 4px;font-
 html.m .cam-ctl [data-cam=reset]{margin-left:0}
 html.m .cam-pad.in-ctl{grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px}
 html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
+<style id="cb-gloss-css">.cb-g{all:unset;display:inline;cursor:help;color:inherit;font:inherit;text-decoration:underline dotted rgba(201,164,106,.9);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:3px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.cb-g:hover{background:rgba(201,164,106,.16)}
+.cb-g:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:1px}
+.cb-g[aria-expanded="true"]{background:rgba(201,164,106,.24);text-decoration-style:solid}
+.cb-gpop{position:absolute;z-index:900;width:max-content;max-width:min(340px,calc(100vw - 16px));box-sizing:border-box;background:#221719;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.5);padding:12px 14px 10px;font:400 14.5px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.cb-gpop[hidden],.cb-gpanel[hidden]{display:none!important}
+.cb-gh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:2px}
+.cb-gh b{font-size:15.5px;color:#fff}
+.cb-gk{font-size:11.5px;font-weight:700;color:var(--brass,#c9a46a);border:1px solid #5a4636;border-radius:999px;padding:0 8px;line-height:1.75}
+.cb-ga{font-size:12.5px;color:var(--mute,#a89a94)}
+.cb-gpop p,.cb-gitem p{margin:4px 0 0}
+.cb-gm{border-top:1px dashed #4d3639;padding-top:6px;margin-top:8px!important}
+.cb-gm span{display:block;font-size:12px;font-weight:700;color:var(--brass,#c9a46a)}
+.cb-glock{font-size:13px;color:var(--mute,#a89a94)}
+.cb-glock::before{content:'🔒 '}
+.cb-gall{all:unset;display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--brass,#c9a46a);cursor:pointer}
+.cb-gall:hover,.cb-gall:focus-visible{text-decoration:underline}
+.cb-ghint{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gopen{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #5a4636;background:#271a1c;color:var(--ink,#efe6e0);font:700 13.5px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cb-gopen:hover{border-color:var(--brass,#c9a46a)}
+.cb-gopen:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gopen span{font-size:12px;color:var(--brass,#c9a46a)}
+.bar .cb-gbar{flex:none;margin:0 8px 0 4px}
+.kicker .cb-gkick{min-height:26px;padding:2px 11px;margin-left:8px;font-size:12.5px;vertical-align:middle}
+#msheet .row .cb-gopen{flex:1 1 100%;justify-content:center;min-height:46px;border-radius:10px;font-size:15px;font-weight:500}
+.cb-gpanel{position:fixed;inset:0;z-index:1000;background:rgba(6,4,5,.62);display:grid;place-items:center;padding:16px}
+.cb-gsheet{box-sizing:border-box;width:min(660px,100%);max-height:min(84vh,860px);overflow:auto;overscroll-behavior:contain;background:#1c1416;color:var(--ink,#efe6e0);border:1px solid #4d3639;border-radius:18px;padding:0 18px 18px;box-shadow:0 24px 70px rgba(0,0,0,.6);font:400 15px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.cb-ghead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1416;padding:14px 0 10px;border-bottom:1px solid #3a292c}
+.cb-ghead b{font-size:18px;color:#fff}
+.cb-gx{all:unset;box-sizing:border-box;min-height:38px;padding:6px 14px;border-radius:10px;border:1px solid #4d3639;background:#271a1c;font-size:14px;cursor:pointer}
+.cb-gx:hover{border-color:var(--brass,#c9a46a)}
+.cb-gx:focus-visible{outline:2px solid var(--brass,#c9a46a);outline-offset:2px}
+.cb-gnote{margin:10px 0 4px;font-size:13.5px;color:var(--mute,#a89a94)}
+.cb-gsheet h4{margin:16px 0 6px;font-size:13px;letter-spacing:.04em;color:var(--brass,#c9a46a)}
+.cb-glist{display:grid;gap:8px}
+.cb-gitem{border:1px solid #3a292c;border-radius:12px;padding:10px 12px;background:#221819}
+html.cb-glock-scroll{overflow:hidden}
+html.m .cb-gpanel{place-items:end stretch;padding:0}
+html.m .cb-gsheet{width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.cb-g{transition:none}}</style>
 <!--cb-lib-head--><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png"><link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml"><!--/cb-lib-head-->
 </head>
 <body>
@@ -389,7 +429,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
   <div class="cols" style="margin-top:30px">
     <div><h2>사건 개요</h2><p>진유하(52)는 대학로 소극장 <b>달빛극장</b>의 대표이자 간판 배우다. 그녀를 지금 자리에 올려놓은 작품이 연극 「유리새」였고, 2026년 11월 14일 토요일 밤은 그 작품의 마지막 공연이었다. 공연이 끝나면 뒤풀이 자리에서 「유리새」의 영화 판권 계약서에 서명할 예정이었다.</p>
 <p>「유리새」의 마지막 장면에서 주인공 유리새는 무대 바닥의 트랩으로 떨어져 사라진다. 무대 아래, 극장 사람들이 <b>나락</b>이라고 부르는 공간에는 두꺼운 매트가 깔려 있다. 대본대로라면 배우는 매트 위로 떨어지고, 무대 위로는 종이 눈이 쏟아지고, 암전 뒤 막이 내린다. 배우는 나락 문과 계단, 복도를 지나 오른쪽 윙으로 올라와 커튼콜을 기다린다.</p>
-<p>밤 10시, 커튼콜. 막이 오르는 순간 무대 한가운데 주연의 자리, X 표시 위로 모래주머니가 떨어져 바닥판이 깨졌다. 그 자리는 비어 있었다. 진유하는 커튼콜에 나오지 않았다. 10분 뒤, 무대감독이 나락의 콘크리트 바닥에서 숨진 그녀를 발견했다. 매트는 제자리에 없었다.</p>
+<p>밤 10시, 커튼콜이 시작됐다. 막이 오르는 순간, 무대 한가운데 주연의 자리인 X 표시 위로 모래주머니가 떨어져 바닥판이 깨졌다. 그 자리는 비어 있었다. 진유하는 커튼콜에 나오지 않았다. 10분 뒤, 무대감독이 나락의 콘크리트 바닥에서 숨진 그녀를 발견했다. 매트는 제자리에 없었다.</p>
 <p>관할서는 추락 장면에서 매트를 벗어나 떨어진 사고로 보고 있다. 의상 리본이 트랩 경첩에 걸려 목을 조였을 수도 있다고 한다. 떨어진 모래주머니는 별개의 장치 사고로 조사 중이다.</p>
 <p>하지만 그날 극장에는 그녀가 사라지기를 바랄 이유가 있는 사람이 넷 있었다. 큐 데스크의 무대감독, 객석의 극작가, 로비의 제작자, 그리고 커튼콜 줄에 서 있던 대역 배우.</p></div>
     <div class="panel"><h3>여러분이 밝힐 것</h3><ol class="rules" style="color:var(--ink)"><li><b>범인</b>은 누구인가 — 실제로 그녀를 죽게 한 사람</li><li>그녀를 죽게 한 <b>진짜 사인</b>은 무엇이고, <b>언제</b>였나</li><li>나머지 세 사람은 그날 밤 <b>각각 무엇을</b> 했나</li><li>범인을 특정하는 <b>결정적 근거</b>는 무엇인가</li></ol><p class="note" style="margin-top:12px">이번 사건에서는 사실성을 깊이 따지지 않습니다. 장치는 설명된 그대로 작동한다고 보세요.</p></div>
@@ -422,7 +462,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 
 <section class="view wrap" id="scene" data-view="scene" hidden>
   <h2>현장</h2>
-  <p class="note">발견 직후(22:12) 무대와 그 아래 나락입니다. 나락 위 무대 바닥과 막은 반투명하게 그렸습니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
+  <p class="note">진유하가 발견된 직후(22:12)의 무대와 그 아래 나락입니다. 나락 위 무대 바닥과 막은 반투명하게 그렸습니다. 드래그로 돌리고, 두 손가락이나 마우스 오른쪽 드래그로 보는 곳을 옮기세요. 두 번 누르면 그곳을 가까이 봅니다. 노란 증거 표지나 물건을 누르면 설명이 뜨고 그곳으로 시점이 옮겨집니다.</p>
   <div class="scene-wrap">
     <div>
       <div class="fig3d" id="fig3d"><div class="fallback" id="fallback3d">3D 현장을 불러오는 중…</div></div>
@@ -566,8 +606,8 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 <p class="note"><b>동기</b> — 7년 전 극장 화재로 조명 기사였던 동생이 숨졌다. 지난주, 진유하가 그날 비상구를 잠가 두게 했다는 증거를 손에 넣었다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"마지막 큐까지 큐 데스크에 있었습니다. 대표님이 안 보여서 나락에 내려가 보니…"</blockquote></div></article>
 <article class="person"><div class="av">서</div><div><h3>서문오 · 극작가</h3><div class="meta">58세 · 「유리새」의 원래 작가라고 주장</div>
-<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">서문오요. 「유리새」를 쓴 사람이오. 포스터에는 진유하 이름이 적혀 있지만, 그 원고는 칠 년 전 내가 쓴 …</span><span class="tg" aria-hidden="true"></span></summary><p>서문오요. 「유리새」를 쓴 사람이오. 포스터에는 진유하 이름이 적혀 있지만, 그 원고는 칠 년 전 내가 쓴 것이오. 유하가 읽어 보겠다며 가져가더니, 이듬해 제 이름을 붙여 무대에 올렸지. 그 뒤로 이 작품이 오르는 날이면 나는 객석 맨 뒷줄 통로 자리에 앉소. 마지막에 유리새가 눈 속으로 사라지는 장면, 그건 내가 가장 아끼는 장면이오. 오늘 밤 유하는 그 작품을 영화사에 판다더군.</p></details>
-<p class="note"><b>동기</b> — 자기 원고를 진유하가 가로채 자기 이름으로 올렸다고 주장한다. 오늘 밤 그 작품의 100억 판권 계약이 예정돼 있었다.</p>
+<details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">서문오요. 「유리새」를 쓴 사람이오. 포스터에는 진유하 이름이 적혀 있지만, 그 원고는 7년 전 내가 쓴 것…</span><span class="tg" aria-hidden="true"></span></summary><p>서문오요. 「유리새」를 쓴 사람이오. 포스터에는 진유하 이름이 적혀 있지만, 그 원고는 7년 전 내가 쓴 것이오. 유하가 읽어 보겠다며 가져가더니, 이듬해 제 이름을 붙여 무대에 올렸지. 그 뒤로 이 작품이 오르는 날이면 나는 객석 맨 뒷줄 통로 자리에 앉소. 마지막에 유리새가 눈 속으로 사라지는 장면, 그건 내가 가장 아끼는 장면이오. 오늘 밤 유하는 그 작품을 영화사에 판다더군.</p></details>
+<p class="note"><b>동기</b> — 자기가 쓴 원고를 진유하가 가로채 그녀의 이름으로 무대에 올렸다고 주장한다. 오늘 밤 그 작품의 판권 계약(100억 원)이 예정돼 있었다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"객석 맨 뒷줄에서 끝까지 봤소. 커튼콜에 유하가 없어서 이상했지."</blockquote></div></article>
 <article class="person"><div class="av">탁</div><div><h3>탁명진 · 제작자</h3><div class="meta">49세 · 「유리새」 제작사 대표</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">탁명진입니다. 「유리새」를 무대에 올린 제작사 대표고, 극장 살림도 제가 맡아 왔습니다. 이 작품이 이만큼 …</span><span class="tg" aria-hidden="true"></span></summary><p>탁명진입니다. 「유리새」를 무대에 올린 제작사 대표고, 극장 살림도 제가 맡아 왔습니다. 이 작품이 이만큼 큰 건, 솔직히 제가 발로 뛰어서입니다. 유하 씨가 장부를 보고 뭔가 오해를 한 모양인데, 업계에선 다 관행인 일들이에요. 오늘은 영화사 이사님을 모시고 왔습니다. 공연이 끝나면 판권 계약서에 서명만 하면 되는 날이었죠. 이렇게 될 줄은 정말 몰랐습니다.</p></details>
@@ -575,7 +615,7 @@ html.m .cam-pad.in-ctl button{width:38px;height:38px}</style>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"9시 반부터 로비에서 영화사 분들과 있었습니다."</blockquote></div></article>
 <article class="person"><div class="av">예</div><div><h3>소예린 · 대역 배우</h3><div class="meta">29세 · 주연 대역 겸 3막 조연</div>
 <details class="intro"><summary><span class="lab">자기소개</span><span class="peek" aria-hidden="true">소예린이에요. 이 작품에서 주연 대역이고, 3막에는 조연으로 나와요. 대역은 매일 주연 대사를 외우고 동선을…</span><span class="tg" aria-hidden="true"></span></summary><p>소예린이에요. 이 작품에서 주연 대역이고, 3막에는 조연으로 나와요. 대역은 매일 주연 대사를 외우고 동선을 맞춰 보지만, 무대에 서는 날은 거의 없어요. 2년 전부터 업계에 제 소문이 돌았어요. 누가 퍼뜨렸는지는 다들 알아요. 그 뒤로 오디션 연락이 끊겼어요. 영화판 주연 후보에 제 이름도 있다던데, 두 번째래요. 오늘 공연이 끝나면 저는 해고고, 위약금 소송까지 한대요.</p></details>
-<p class="note"><b>동기</b> — 진유하가 퍼뜨린 소문으로 업계에서 매장됐다. 오늘 공연이 끝나면 해고와 위약금 소송을 하겠다는 통보를 받았다. 영화판 주연 후보 2순위.</p>
+<p class="note"><b>동기</b> — 진유하가 퍼뜨린 소문으로 업계에서 매장됐다. 오늘 공연이 끝나면 해고와 위약금 소송을 하겠다는 통보를 받았다. 영화의 주연 후보 2순위이기도 하다.</p>
 <div class="lab" style="margin-top:12px">1차 조사 때 한 말</div><blockquote>"커튼콜 줄에 서 있었어요. 모래주머니가 바로 앞에 떨어졌어요."</blockquote></div></article></div>
   <div class="panel others"><h3>그 밖의 사람</h3><ul class="rules">
 <li><b>임하나</b>: 조연출. 큐 데스크에서 감독을 보조.</li>
@@ -1466,6 +1506,7 @@ setTimeout(()=>{ saved.slice().forEach(c=>{ try{ tryOpen(c).forEach(place) }catc
 show(location.hash.slice(1) || store.get('view','case'));
 }
 </script>
+<script type="application/json" id="cb-gloss-data">{"v":1,"terms":[{"t":"달빛극장","d":"대학로의 소극장. 진유하가 대표이자 간판 배우다. 이 사건을 위해 지어낸 극장이다.","k":"장소"},{"t":"유리새","d":"달빛극장의 대표작 연극. 마지막 장면에서 주인공 유리새가 무대 바닥의 트랩으로 떨어져 사라진다. 극작가 서문오는 자기가 쓴 원고라고 주장한다.","k":"물건"},{"t":"나락","d":"무대 바닥 아래의 공간을 극장 사람들이 부르는 이름. 추락 장면 때 떨어지는 배우를 받는 두꺼운 매트가 깔려 있다. 추락 트랩(위)과 나락 문(옆)으로만 드나든다.","k":"장소"},{"t":"추락 트랩","d":"무대 바닥에 낸 여닫이 문. 추락 장면에서만 열리고, 스프링으로 다시 닫힌다.","a":["트랩"],"k":"물건"},{"t":"오른쪽 윙","d":"윙은 무대 양옆의, 관객에게 보이지 않는 공간이다. 배우가 대기하고 장치를 다룬다. 오른쪽 윙에 큐 데스크가, 소품 윙에 소품 테이블이 있다.","a":["소품 윙","왼쪽 윙"],"k":"장소"},{"t":"큐 데스크","d":"무대감독이 공연 진행 신호(큐)를 부르는 자리. 오른쪽 윙에 있다. 큐는 조명·음향·막·장치를 바꾸라는 신호다.","k":"물건"},{"t":"큐 시트","d":"공연 중 언제 어떤 큐를 부를지 차례대로 적은 표.","k":"물건"},{"t":"암전","d":"무대 조명을 모두 꺼서 캄캄하게 만드는 것.","k":"낱말"},{"t":"커튼콜","d":"공연이 끝난 뒤 배우들이 다시 무대에 나와 인사하는 것.","k":"낱말"},{"t":"플라이 갤러리","d":"오른쪽 윙 벽 높이 6.4m에 있는 좁은 통로. 줄을 묶어 두는 핀 레일이 있고, 사다리로만 오른다.","k":"장소"},{"t":"핀 레일","d":"무대 장치를 매단 줄을 묶어 고정하는 막대. 플라이 갤러리에 있다.","k":"물건"},{"t":"그리드","d":"무대 천장 위에 짠 철골 틀. 막이나 장치를 매단 줄이 여기를 지나간다.","k":"물건"},{"t":"모래주머니","d":"무대 장치의 무게를 맞추는 추로 쓰는 모래 자루(약 25kg). 커튼콜 때 주연 자리로 떨어졌다.","k":"물건"},{"t":"종이 눈","d":"눈 내리는 장면을 꾸미려고 무대 위에서 뿌리는 잘게 자른 종이.","k":"물건"},{"t":"대역","d":"주연 배우가 무대에 설 수 없을 때 대신 서려고 같은 역을 준비하는 배우.","k":"낱말"},{"t":"판권","d":"작품을 영화 등으로 만들 수 있는 권리. 오늘 밤 「유리새」의 영화 판권 계약이 예정돼 있었다.","k":"낱말"},{"t":"관할서","d":"그 지역을 맡은 경찰서.","k":"단체"},{"t":"위약금","d":"계약을 어긴 쪽이 물어 주기로 한 돈.","k":"낱말"}]}</script>
 <script id="cb-intro-js">(function(){var v=document.getElementById('people');if(!v)return;var ds=v.querySelectorAll('details.intro');if(!ds.length||v.querySelector('.cb-intro-all'))return;
 var b=document.createElement('button');b.type='button';b.className='cb-intro-all';
 var all=function(){return Array.prototype.every.call(ds,function(d){return d.open;});};
@@ -1474,6 +1515,140 @@ b.addEventListener('click',function(){var a=all();Array.prototype.forEach.call(d
 Array.prototype.forEach.call(ds,function(d){d.addEventListener('toggle',set);});set();
 var bar=document.createElement('div');bar.className='cb-intro-bar';bar.appendChild(b);
 var grid=v.querySelector('.people');if(grid)grid.parentNode.insertBefore(bar,grid);else v.insertBefore(bar,v.firstChild);})();</script>
+<script id="cb-gloss-js">/* 낱말 풀이 (원본: engine/gloss.js — build·lib_add·mp_add 때 tools/page_upgrade.mjs가 넣는다)
+   사건에서 지어낸 말과 낯선 말에 점선 밑줄을 긋고, 누르면 풀이를 띄운다. '낱말 풀이' 버튼으로 한데 모아 본다.
+   데이터: id="cb-gloss-data" 인 JSON 스크립트 {"ns":저장 이름,"terms":[{"t":말,"a":[다른 표기],"k":갈래,"d":풀이,"x":가린 풀이}]}
+   x(가린 글)가 있는 말은 사건을 해결한 뒤(진행 상황 ns+'state'의 done) 풀어서 더 자세한 풀이를 보여 준다(1인용만). */
+(()=>{
+  const start=()=>{
+    const src=document.getElementById('cb-gloss-data'); if(!src) return;
+    let D; try{ D=JSON.parse(src.textContent||'{}'); }catch(e){ return; }
+    const T=(D.terms||[]).filter(x=>x&&x.t&&x.d); if(!T.length) return;
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const forms=[]; T.forEach((t,i)=>[t.t,...(t.a||[])].forEach(f=>{ if(f&&f.length>=2) forms.push([f,i]); }));
+    forms.sort((a,b)=>b[0].length-a[0].length);
+    const idxOf=new Map(forms.map(([f,i])=>[f,i]));
+    const SRC=forms.map(([f])=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    const RE=new RegExp(SRC,'g'), HAS=new RegExp(SRC);
+    const WORD=/[가-힣A-Za-z0-9]/;
+    const SKIP='script,style,textarea,input,select,option,button,a,label,summary,svg,h1,h2,h3,h4,code,pre,nav,.cb-g,.cb-gpop,.cb-gpanel,[data-nogloss],[contenteditable],.badge,.lk';
+    const SCOPE='section.view,[data-gscope]';
+
+    /* 밑줄 긋기: 한 화면(구역)에 같은 말은 한 번만. 펼쳐 보이는 글을 먼저, 접힌 글은 나중에 */
+    function nodes(scope,pass){
+      const out=[], w=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode(n){
+        const v=n.nodeValue; if(!v||v.length<2||!HAS.test(v)) return NodeFilter.FILTER_REJECT;
+        const p=n.parentElement; if(!p||p.closest(SKIP)||p.closest(SCOPE)!==scope) return NodeFilter.FILTER_REJECT;
+        if(pass===0&&p.closest('details:not([open])')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT; }});
+      for(let n;(n=w.nextNode());) out.push(n);
+      return out;
+    }
+    function markScope(scope){
+      const have=new Set([...scope.querySelectorAll('.cb-g')].filter(b=>b.closest(SCOPE)===scope).map(b=>+b.dataset.g));
+      for(const pass of [0,1]) for(const n of nodes(scope,pass)){
+        const s=n.nodeValue, hits=[]; RE.lastIndex=0; let m;
+        while((m=RE.exec(s))){
+          const i=idxOf.get(m[0]), pre=s[m.index-1]||'';
+          if(have.has(i)||(!T[i].in&&pre&&WORD.test(pre))) continue;
+          have.add(i); hits.push([m.index,m[0].length,i]);
+        }
+        for(let k=hits.length-1;k>=0;k--){
+          const [at,len,i]=hits[k], mid=n.splitText(at); mid.splitText(len);
+          const b=document.createElement('button');
+          b.type='button'; b.className='cb-g'; b.dataset.g=i; b.setAttribute('aria-haspopup','dialog'); b.setAttribute('aria-expanded','false');
+          b.textContent=mid.nodeValue; mid.parentNode.replaceChild(b,mid);
+        }
+      }
+    }
+    const root=document.querySelector('main')||document.body;
+    let tm=0;
+    const mo=new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(run,150); });
+    function run(){ mo.disconnect(); try{ document.querySelectorAll(SCOPE).forEach(markScope); }finally{ mo.observe(root,{childList:true,subtree:true,characterData:true}); } }
+
+    /* 해결한 뒤에만 여는 풀이: 1인용은 진행 상황(ns+'state')의 done을 보고, 가린 글(x)을 푼다 */
+    const NSK=D.ns||'';
+    const solved=()=>{ if(!NSK) return false; try{ const v=JSON.parse(localStorage.getItem(NSK+'state')||'null'); return !!(v&&v.done); }catch(e){ return false; } };
+    const unveil=x=>{ try{ const k=new TextEncoder().encode(NSK||'cb'), b=Uint8Array.from(atob(x.split('').reverse().join('')),c=>c.charCodeAt(0)); for(let i=0;i<b.length;i++) b[i]^=k[i%k.length]; return new TextDecoder().decode(b); }catch(e){ return ''; } };
+    const more=i=>T[i]&&T[i].x&&solved()?unveil(T[i].x):'';
+    function item(i,full){
+      const t=T[i], x=t.x?more(i):'';
+      return `<div class="cb-gh"><b>${esc(t.t)}</b>${t.k?`<span class="cb-gk">${esc(t.k)}</span>`:''}</div>`
+        +(full&&t.a&&t.a.length?`<div class="cb-ga">${t.a.map(esc).join(' · ')}</div>`:'')
+        +`<p>${esc(t.d)}</p>`
+        +(t.x?(x?`<p class="cb-gm"><span>사건을 푼 뒤에 보는 풀이</span>${esc(x)}</p>`:`<p class="cb-glock">사건을 해결하면 더 자세한 풀이가 열려요.</p>`):'');
+    }
+
+    /* 말 하나의 풀이 (말풍선) */
+    const pop=document.createElement('div'); pop.className='cb-gpop'; pop.setAttribute('role','dialog'); pop.hidden=true; document.body.appendChild(pop);
+    let cur=null;
+    function place(){
+      if(!cur||pop.hidden) return;
+      const r=cur.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=innerHeight;
+      pop.style.left='0px'; pop.style.top='0px';
+      const pw=pop.offsetWidth, ph=pop.offsetHeight;
+      const x=Math.max(8,Math.min(r.left+r.width/2-pw/2,vw-pw-8));
+      const below=r.bottom+10+ph<=vh||r.top-10-ph<0;
+      pop.style.left=(x+scrollX)+'px'; pop.style.top=((below?r.bottom+8:r.top-8-ph)+scrollY)+'px';
+      pop.classList.toggle('up',!below);
+    }
+    function openPop(b){
+      if(cur) cur.setAttribute('aria-expanded','false');
+      cur=b; b.setAttribute('aria-expanded','true');
+      const i=+b.dataset.g; pop.setAttribute('aria-label',T[i].t+' 풀이');
+      pop.innerHTML=item(i,false)+'<button type="button" class="cb-gall">낱말 풀이 모두 보기</button>';
+      pop.hidden=false; place();
+    }
+    function closePop(){ if(pop.hidden) return; pop.hidden=true; if(cur) cur.setAttribute('aria-expanded','false'); cur=null; }
+
+    /* 모아 보기 */
+    const panel=document.createElement('div'); panel.className='cb-gpanel'; panel.hidden=true; document.body.appendChild(panel);
+    const ORDER=['장소','사람','그림','단체','물건','설정','낱말'];
+    let back=null;
+    function openPanel(from){
+      back=from||document.activeElement;
+      const G=new Map(); T.forEach((t,i)=>{ const k=t.k||'낱말'; if(!G.has(k)) G.set(k,[]); G.get(k).push(i); });
+      const rank=k=>{ const r=ORDER.indexOf(k); return r<0?ORDER.length:r; };
+      const keys=[...G.keys()].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'ko'));
+      const hasM=T.some(t=>t.x), sv=solved();
+      panel.innerHTML=`<div class="cb-gsheet" role="dialog" aria-modal="true" aria-label="낱말 풀이"><div class="cb-ghead"><b>낱말 풀이</b><button type="button" class="cb-gx">닫기</button></div>`
+        +`<p class="cb-gnote">이 사건에서 지어낸 말과 낯선 말을 모았어요. 본문에서 점선 밑줄이 있는 말을 눌러도 뜻을 볼 수 있어요.${hasM?(sv?' 사건을 해결해서 숨겨 둔 풀이도 모두 열렸어요.':' 몇몇 말은 사건을 해결하면 더 자세한 풀이가 열려요.'):''}</p>`
+        +keys.map(k=>`<h4>${esc(k)}</h4><div class="cb-glist">${G.get(k).sort((a,b)=>T[a].t.localeCompare(T[b].t,'ko')).map(i=>`<div class="cb-gitem">${item(i,true)}</div>`).join('')}</div>`).join('')
+        +`</div>`;
+      panel.hidden=false; document.documentElement.classList.add('cb-glock-scroll');
+      panel.querySelector('.cb-gx').focus();
+    }
+    function closePanel(){ if(panel.hidden) return; panel.hidden=true; document.documentElement.classList.remove('cb-glock-scroll'); if(back&&back.focus) try{ back.focus({preventScroll:true}); }catch(e){} }
+
+    document.addEventListener('click',e=>{
+      const g=e.target.closest&&e.target.closest('.cb-g');
+      if(g){ e.preventDefault(); e.stopPropagation(); if(cur===g&&!pop.hidden) closePop(); else openPop(g); return; }
+      const o=e.target.closest&&e.target.closest('.cb-gall,.cb-gopen');
+      if(o){ e.preventDefault(); e.stopPropagation(); const from=cur||o; closePop(); openPanel(from); return; }
+      if(!panel.hidden&&(e.target===panel||(e.target.closest&&e.target.closest('.cb-gx')))){ closePanel(); return; }
+      if(!pop.hidden&&!(e.target.closest&&e.target.closest('.cb-gpop'))) closePop();
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape') return;
+      if(!panel.hidden){ e.stopPropagation(); closePanel(); }
+      else if(!pop.hidden){ e.stopPropagation(); const c=cur; closePop(); if(c) c.focus(); }
+    },true);
+    addEventListener('resize',place);
+    addEventListener('hashchange',()=>{ closePop(); });
+
+    /* 들어가는 곳: 사건 개요 위, 위쪽 막대, 휴대폰 메뉴 */
+    const h2=[...document.querySelectorAll('#case h2')].find(h=>/사건 개요/.test(h.textContent));
+    if(h2&&!document.querySelector('.cb-ghint')) h2.insertAdjacentHTML('afterend',`<p class="cb-ghint"><button type="button" class="cb-gopen">낱말 풀이 <span>${T.length}</span></button><span>점선 밑줄이 있는 말을 누르면 뜻이 나와요.</span></p>`);
+    const bar=document.querySelector('.bar'), kick=document.querySelector('header .kicker');
+    if(bar&&!bar.querySelector('.cb-gopen')){ const w=bar.querySelector('.watch'), b='<button type="button" class="cb-gopen cb-gbar" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>'; if(w) w.insertAdjacentHTML('beforebegin',b); else bar.insertAdjacentHTML('beforeend',b); }
+    else if(!bar&&kick&&!kick.querySelector('.cb-gopen')) kick.insertAdjacentHTML('beforeend',' <button type="button" class="cb-gopen cb-gkick" title="이 사건에서 지어낸 말과 낯선 말의 풀이">낱말 풀이</button>');   /* 다인용 화면처럼 위쪽 막대가 없으면 머리글에 */
+    const row=document.querySelector('#msheet .row');
+    if(row&&!row.querySelector('.cb-gopen')) row.insertAdjacentHTML('afterbegin','<button type="button" class="cb-gopen">낱말 풀이</button>');
+    window.__gloss={terms:T.length,open:openPanel,solved,more};   /* 점검용 */
+    run();
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();</script>
 <script id="cb-lib-hook">/* 사건 서재 연결 — tools/lib_add.mjs(1인용)와 tools/mp_add.mjs(다인용 플레이어 화면)가 사건 페이지에 넣는다.
    서재 안(…/cases/파일.html 또는 …/mp/이름/player.html)에서 열렸고 cases.json 에 있을 때만
    '서재로' 버튼을 붙이고, (1인용이면) 연 시각을 기록하고, 서비스 워커를 등록한다. */
